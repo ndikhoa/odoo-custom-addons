@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template báo cáo công nợ chi tiết cho khách hàng -->
+    <template id="report_credit_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="partner">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h2 class="text-center">
+                                    BÁO CÁO CÔNG NỢ KHÁCH HÀNG
+                                </h2>
+                                <h4 class="text-center text-muted">
+                                    <span t-field="partner.name"/>
+                                </h4>
+                                <div class="text-center text-muted">
+                                    Ngày in: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <!-- Thông tin khách hàng -->
+                        <div class="row">
+                            <div class="col-6">
+                                <h5>Thông tin Khách hàng</h5>
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td><strong>Tên:</strong></td>
+                                        <td><span t-field="partner.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mã khách hàng:</strong></td>
+                                        <td><span t-field="partner.ref"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td><span t-field="partner.email"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Điện thoại:</strong></td>
+                                        <td><span t-field="partner.phone"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Địa chỉ:</strong></td>
+                                        <td>
+                                            <div t-field="partner.contact_address_complete"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <h5>Thông tin Công nợ</h5>
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td><strong>Hạn mức công nợ:</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="partner.credit_limit" 
+                                                  t-options="{'widget': 'monetary', 'display_currency': partner.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Công nợ hiện tại:</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="partner.current_debt"
+                                                  t-options="{'widget': 'monetary', 'display_currency': partner.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Hạn mức còn lại:</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="partner.available_credit"
+                                                  t-options="{'widget': 'monetary', 'display_currency': partner.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Trạng thái:</strong></td>
+                                        <td class="text-right">
+                                            <span t-if="partner.credit_status == 'good'" 
+                                                  class="badge badge-success">Tốt</span>
+                                            <span t-elif="partner.credit_status == 'warning'" 
+                                                  class="badge badge-warning">Cảnh báo</span>
+                                            <span t-else="" 
+                                                  class="badge badge-danger">Bị chặn</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <!-- Biểu đồ hạn mức -->
+                        <div class="row" t-if="partner.credit_limit > 0">
+                            <div class="col-12">
+                                <h5>Tình hình Sử dụng Hạn mức</h5>
+                                <div class="progress" style="height: 30px;">
+                                    <t t-set="percentage" t-value="(partner.current_debt / partner.credit_limit * 100) if partner.credit_limit > 0 else 0"/>
+                                    <div class="progress-bar" 
+                                         role="progressbar" 
+                                         t-att-style="'width: ' + str(min(100, max(0, percentage))) + '%;'"
+                                         t-att-class="'progress-bar-' + ('danger' if partner.credit_status == 'blocked' else 'warning' if partner.credit_status == 'warning' else 'success')">
+                                        <span t-esc="'{:.1f}%'.format(percentage)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <!-- Lịch sử công nợ gần đây -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h5>Lịch sử Công nợ (30 ngày gần đây)</h5>
+                                <t t-set="recent_history" t-value="partner.credit_history_ids.filtered(lambda h: (datetime.datetime.now() - h.date).days &lt;= 30)"/>
+                                <t t-if="recent_history">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Ngày</th>
+                                                <th>Mô tả</th>
+                                                <th class="text-right">Số tiền</th>
+                                                <th>Tài liệu tham chiếu</th>
+                                                <th>Người tạo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="recent_history" t-as="history">
+                                                <td><span t-field="history.date" t-options="{'widget': 'date'}"/></td>
+                                                <td><span t-field="history.description"/></td>
+                                                <td class="text-right">
+                                                    <span t-field="history.amount"
+                                                          t-options="{'widget': 'monetary', 'display_currency': history.currency_id}"/>
+                                                </td>
+                                                <td><span t-field="history.reference_name"/></td>
+                                                <td><span t-field="history.user_id.name"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <p class="text-muted text-center">Không có lịch sử công nợ trong 30 ngày qua</p>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Hóa đơn chưa thanh toán -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h5>Hóa đơn chưa thanh toán</h5>
+                                <t t-set="unpaid_invoices" t-value="request.env['account.move'].search([
+                                    ('partner_id', '=', partner.id),
+                                    ('move_type', 'in', ['out_invoice', 'out_refund']),
+                                    ('state', '=', 'posted'),
+                                    ('payment_state', 'in', ['not_paid', 'partial'])
+                                ])"/>
+                                <t t-if="unpaid_invoices">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Số hóa đơn</th>
+                                                <th>Ngày</th>
+                                                <th>Ngày đến hạn</th>
+                                                <th class="text-right">Tổng tiền</th>
+                                                <th class="text-right">Còn nợ</th>
+                                                <th>Trạng thái</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="unpaid_invoices" t-as="invoice">
+                                                <td><span t-field="invoice.name"/></td>
+                                                <td><span t-field="invoice.invoice_date"/></td>
+                                                <td><span t-field="invoice.invoice_date_due"/></td>
+                                                <td class="text-right">
+                                                    <span t-field="invoice.amount_total"
+                                                          t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-field="invoice.amount_residual"
+                                                          t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/>
+                                                </td>
+                                                <td>
+                                                    <span t-if="invoice.payment_state == 'not_paid'" class="badge badge-danger">Chưa thanh toán</span>
+                                                    <span t-elif="invoice.payment_state == 'partial'" class="badge badge-warning">Thanh toán một phần</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th colspan="4" class="text-right">Tổng công nợ:</th>
+                                                <th class="text-right">
+                                                    <span t-esc="sum(unpaid_invoices.mapped('amount_residual'))"
+                                                          t-options="{'widget': 'monetary', 'display_currency': partner.currency_id}"/>
+                                                </th>
+                                                <th></th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <p class="text-muted text-center">Không có hóa đơn chưa thanh toán</p>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="row mt-4">
+                            <div class="col-12 text-center text-muted">
+                                <small>
+                                    Báo cáo được tạo tự động bởi hệ thống ERP
+                                    <br/>
+                                    Mọi thắc mắc xin liên hệ bộ phận kế toán
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Template báo cáo tổng quan công nợ -->
+    <template id="report_credit_overview">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- Header -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h2 class="text-center">
+                                TỔNG QUAN CÔNG NỢ KHÁCH HÀNG
+                            </h2>
+                            <div class="text-center text-muted">
+                                Ngày báo cáo: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <br/>
+
+                    <!-- Thống kê tổng quan -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5>Thống kê Tổng quan</h5>
+                            <t t-set="all_customers" t-value="docs.filtered(lambda p: p.customer_rank > 0)"/>
+                            <t t-set="with_credit_limit" t-value="all_customers.filtered(lambda p: p.credit_limit > 0)"/>
+                            <t t-set="with_debt" t-value="all_customers.filtered(lambda p: p.current_debt > 0)"/>
+                            <t t-set="warning_customers" t-value="all_customers.filtered(lambda p: p.credit_status == 'warning')"/>
+                            <t t-set="blocked_customers" t-value="all_customers.filtered(lambda p: p.credit_status == 'blocked')"/>
+                            
+                            <div class="row">
+                                <div class="col-3">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="card-title text-primary" t-esc="len(all_customers)"/>
+                                            <p class="card-text">Tổng khách hàng</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="card-title text-info" t-esc="len(with_credit_limit)"/>
+                                            <p class="card-text">Có hạn mức</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="card-title text-warning" t-esc="len(warning_customers)"/>
+                                            <p class="card-text">Cảnh báo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="card-title text-danger" t-esc="len(blocked_customers)"/>
+                                            <p class="card-text">Bị chặn</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <br/>
+
+                    <!-- Danh sách khách hàng có công nợ -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5>Danh sách Khách hàng có Công nợ</h5>
+                            <t t-if="with_debt">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Khách hàng</th>
+                                            <th class="text-right">Hạn mức</th>
+                                            <th class="text-right">Công nợ hiện tại</th>
+                                            <th class="text-right">Còn lại</th>
+                                            <th class="text-center">Trạng thái</th>
+                                            <th class="text-right">% Sử dụng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="with_debt.sorted(key=lambda p: p.current_debt, reverse=True)" t-as="customer">
+                                            <td><span t-field="customer.name"/></td>
+                                            <td class="text-right">
+                                                <span t-field="customer.credit_limit"
+                                                      t-options="{'widget': 'monetary', 'display_currency': customer.currency_id}"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="customer.current_debt"
+                                                      t-options="{'widget': 'monetary', 'display_currency': customer.currency_id}"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="customer.available_credit"
+                                                      t-options="{'widget': 'monetary', 'display_currency': customer.currency_id}"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-if="customer.credit_status == 'good'" class="badge badge-success">Tốt</span>
+                                                <span t-elif="customer.credit_status == 'warning'" class="badge badge-warning">Cảnh báo</span>
+                                                <span t-else="" class="badge badge-danger">Bị chặn</span>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="customer.credit_limit > 0">
+                                                    <span t-esc="'{:.1f}%'.format((customer.current_debt / customer.credit_limit * 100))"/>
+                                                </t>
+                                                <t t-else="">N/A</t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th>Tổng cộng:</th>
+                                            <th class="text-right">
+                                                <span t-esc="sum(with_debt.mapped('credit_limit'))"
+                                                      t-options="{'widget': 'monetary'}"/>
+                                            </th>
+                                            <th class="text-right">
+                                                <span t-esc="sum(with_debt.mapped('current_debt'))"
+                                                      t-options="{'widget': 'monetary'}"/>
+                                            </th>
+                                            <th class="text-right">
+                                                <span t-esc="sum(with_debt.mapped('available_credit'))"
+                                                      t-options="{'widget': 'monetary'}"/>
+                                            </th>
+                                            <th colspan="2"></th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted text-center">Không có khách hàng nào có công nợ</p>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <record id="view_sale_order_form" model="ir.ui.view">
+        <field name="name">view.sale.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+           <xpath expr="//button[@name='action_confirm']" position="after">
+                <button string="Create Ticket" groups="dev_all_in_one_helpdesk.group_sale_helpdesk_ticket" name="create_sale_ticket"  type="object" class="oe_highlight" />
+           </xpath>
+           <xpath expr="//div[@class='oe_button_box']" position="inside">
+               <button type="object" invisible="sale_ticket_count == 0"
+                    name="action_view_sale_ticket" class="oe_stat_button" icon="fa-chain" 
+                    groups="dev_all_in_one_helpdesk.group_sale_helpdesk_ticket">
+                    <field name="sale_ticket_count" widget="statinfo" string="Ticket"/>
+<!--                    attrs="{'invisible':[('sale_ticket_count','=',0)]}"-->
+               </button>
+           </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!--Action-->
+    <record id="action_tickets_analysis_view" model="ir.actions.act_window">
+        <field name="name">Tickets Analysis</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.ticket</field>
+        <field name="view_mode">pivot,graph</field>
+    </record>
+    
+     <record id="dev_helpdesk_sla_status_view_pivot" model="ir.ui.view">
+        <field name="name">dev.helpdesk.sla.status.pivot</field>
+        <field name="model">dev.helpdesk.sla.status</field>
+        <field name="arch" type="xml">
+        <pivot string="SLA Status Analysis" disable_linking="True" sample="1">
+            <field name="sla_id" type="row"/>
+            <field name="create_date" interval="month" type="col"/>
+            <field name="ticket_id" type="measure"/>
+<!--            <field name="status" type="measure"/>-->
+         </pivot>
+     </field>
+    </record>
+    
+       
+    
+    <record id="action_dev_helpdesk_sla_status_view" model="ir.actions.act_window">
+        <field name="name">SLA Analysis Status</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.sla.status</field>
+        <field name="view_mode">pivot,graph</field>
+    </record>
+
+    <!--Menus-->
+    <menuitem name="Reporting"
+              id="menu_helpdesk_reporting"
+              parent="menu_helpdesk_root"
+              sequence="3"
+              groups="dev_all_in_one_helpdesk.group_helpdesk_user"/>
+    <menuitem name="Tickets Analysis "
+              id="menu_tickets_analysis_view"
+              parent="menu_helpdesk_reporting"
+              action="action_tickets_analysis_view"
+              sequence="0"/>
+              
+  <menuitem name="SLA Status Analysis "
+              id="menu_tickets_sla_analysis"
+              parent="menu_helpdesk_reporting"
+              action="action_dev_helpdesk_sla_status_view"
+              sequence="1"/>
+</odoo>

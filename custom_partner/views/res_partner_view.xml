@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form view hoàn toàn mới không kế thừa -->
+    <record id="view_partner_form_custom_new" model="ir.ui.view">
+        <field name="name">res.partner.form.custom.new</field>
+        <field name="model">res.partner</field>
+        <field name="priority" eval="100"/>
+        <field name="arch" type="xml">
+            <form string="Đối tác">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Đã lưu trữ" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget='image' class="oe_avatar" options='{"preview_image": "avatar_128"}'/>
+                    
+                    <div class="oe_title mb24">
+                        <field name="company_type" widget="radio" options="{'horizontal': true}"/>
+                        <h1>
+                            <field id="company" options="{'line_breaks': False}" widget="text" class="text-break" name="name" default_focus="1" placeholder="VD: Công ty ABC" invisible="not is_company" required="type == 'contact'"/>
+                            <field id="individual" options="{'line_breaks': False}" widget="text" class="text-break" name="name" default_focus="1" placeholder="VD: Nguyễn Văn A" invisible="is_company" required="type == 'contact'"/>
+                        </h1>
+                        <div class="o_row">
+                            <field name="parent_id"
+                                widget="res_partner_many2one"
+                                placeholder="Tên công ty..."
+                                domain="[('is_company', '=', True)]" context="{'default_is_company': True, 'show_vat': True, 'default_user_id': user_id}"
+                                invisible="((is_company and not parent_id) or company_name) and company_name != ''"/>
+                            <field name="company_name" invisible="not company_name or company_name == '' or is_company"/>
+                            <button name="create_company" icon="fa-plus-square" string="Tạo công ty"
+                                type="object" class="oe_edit_only btn-link"
+                                invisible="is_company or company_name == '' or not company_name"/>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group>
+                            <span class="o_form_label o_td_label o_address_type" name="address_name">
+                                <field name="type" invisible="is_company" readonly="user_ids" required="not is_company" class="fw-bold"/>
+                                <span invisible="not is_company">Địa chỉ</span>
+                            </span>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Đường..." class="o_address_street"
+                                    readonly="type == 'contact' and parent_id"/>
+                                <field name="street2" placeholder="Đường 2..." class="o_address_street"
+                                    readonly="type == 'contact' and parent_id"/>
+                                <field name="city" placeholder="Thành phố" class="o_address_city"
+                                    readonly="type == 'contact' and parent_id"/>
+                                <field name="state_id" class="o_address_state" placeholder="Tỉnh/Thành" options="{'no_open': True, 'no_quick_create': True}"
+                                    readonly="type == 'contact' and parent_id" context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                <field name="zip" placeholder="Mã bưu điện" class="o_address_zip"
+                                    readonly="type == 'contact' and parent_id"/>
+                                <div name="partner_address_country" class="d-flex justify-content-between">
+                                    <field name="country_id" placeholder="Quốc gia" class="o_address_country" options='{"no_open": True, "no_create": True}'
+                                        readonly="type == 'contact' and parent_id"/>
+                                </div>
+                            </div>
+                            <field name="vat" placeholder="VD: 0123456789" readonly="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="function" placeholder="VD: Giám đốc kinh doanh"
+                                invisible="is_company"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email" context="{'gravatar_image': True}" required="user_ids"/>
+                            <field name="website" string="Website" widget="url" placeholder="VD: https://www.example.com"/>
+                            <field name="title" options='{"no_open": True}' placeholder="VD: Ông"
+                                invisible="is_company"/>
+                            <field name="lang" invisible="active_lang_count &lt;= 1"/>
+                            <field name="category_id" widget="many2many_tags" options="{'color_field': 'color'}"
+                                   placeholder='VD: "B2B", "VIP", "Tư vấn", ...'/>
+                            <field name="customer_segment_id" widget="selection" options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                    </group>
+
+                    <notebook colspan="4">
+                        <page string="Liên hệ &amp; Địa chỉ" name="contact_addresses" autofocus="autofocus">
+                            <field name="child_ids" mode="kanban" context="{'default_parent_id': id, 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id, 'default_lang': lang, 'default_user_id': user_id, 'default_type': 'other'}">
+                                <kanban color="color">
+                                    <field name="color"/>
+                                    <field name="type"/>
+                                    <field name="is_company"/>
+                                    <templates>
+                                        <t t-name="card" class="flex-row">
+                                            <aside class="o_kanban_aside_full">
+                                                <field name="avatar_128" class="o_kanban_image_fill w-100" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Contact image"/>
+                                            </aside>
+                                            <main class="ps-2 ps-md-0">
+                                                <field name="name" class="fw-bold"/>
+                                                <field name="function"/>
+                                                <field name="email" widget="email"/>
+                                                <div t-if="record.type.raw_value != 'contact'">
+                                                    <div>
+                                                        <field class="me-1" name="zip"/>
+                                                        <field name="city"/>
+                                                    </div>
+                                                    <field class="me-1" name="state_id"/>
+                                                    <field name="country_id"/>
+                                                </div>
+                                                <div t-if="record.phone.raw_value">Điện thoại: <field name="phone"/></div>
+                                                <div t-if="record.mobile.raw_value">Di động: <field name="mobile"/></div>
+                                            </main>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                                <form string="Liên hệ / Địa chỉ">
+                                    <sheet>
+                                        <field name="type" required="1" widget="radio" options="{'horizontal': true}"/>
+                                        <div class="text-muted oe_edit_only">
+                                            <p class="mb-0" invisible="type != 'contact'">
+                                                <span>Sử dụng để tổ chức thông tin liên hệ của nhân viên trong một công ty (VD: CEO, CFO, ...).</span>
+                                            </p>
+                                            <p class="mb-0" invisible="type != 'invoice'">
+                                                <span>Địa chỉ ưu tiên cho tất cả hóa đơn. Được chọn mặc định khi bạn lập hóa đơn cho đơn hàng thuộc công ty này.</span>
+                                            </p>
+                                            <p class="mb-0" invisible="type != 'delivery'">
+                                                <span>Địa chỉ ưu tiên cho tất cả giao hàng. Được chọn mặc định khi bạn giao đơn hàng thuộc công ty này.</span>
+                                            </p>
+                                            <p class="mb-0" invisible="type != 'other'">
+                                                <span>Địa chỉ khác cho công ty (VD: chi nhánh, ...)</span>
+                                            </p>
+                                        </div>
+                                        <hr/>
+                                        <group>
+                                            <group>
+                                                <field name="name" string="Tên liên hệ" required="type == 'contact'"
+                                                     placeholder="VD: Địa chỉ mới"/>
+                                                <field name="title" options="{'no_open': True}" placeholder="VD: Ông"
+                                                    invisible="type != 'contact'"/>
+                                                <field name="function" placeholder="VD: Giám đốc kinh doanh"
+                                                    invisible="type != 'contact'"/>
+                                                <label for="street" string="Địa chỉ" invisible="type == 'contact'"/>
+                                                <div invisible="type == 'contact'">
+                                                    <div class="o_address_format" name="div_address">
+                                                        <field name="street" placeholder="Đường..." class="o_address_street"/>
+                                                        <field name="street2" placeholder="Đường 2..." class="o_address_street"/>
+                                                        <field name="city" placeholder="Thành phố" class="o_address_city"/>
+                                                        <field name="state_id" class="o_address_state" placeholder="Tỉnh/Thành" options="{'no_open': True, 'no_quick_create': True}" context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                                        <field name="zip" placeholder="Mã bưu điện" class="o_address_zip"/>
+                                                        <field name="country_id" placeholder="Quốc gia" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                                                    </div>
+                                                </div>
+                                            </group>
+                                            <group>
+                                                <field name="email" widget="email"/>
+                                                <field name="phone" widget="phone"/>
+                                                <field name="mobile" widget="phone"/>
+                                                <field name="company_id" invisible="1"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="comment" placeholder="Ghi chú nội bộ..." nolabel="1"/>
+                                        </group>
+                                        <field name="lang" invisible="True"/>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page name='sales_purchases' string="Bán hàng &amp; Mua hàng">
+                            <group name="container_row_2">
+                                <group string="Bán hàng" name="sale" priority="1">
+                                    <field name="user_id" widget="many2one_avatar_user" domain="[('share', '=', False)]"/>
+                                </group>
+                                <group string="Mua hàng" name="purchase" priority="2">
+                                </group>
+                                <group name="misc" string="Khác">
+                                    <field name="company_registry" invisible="parent_id"/>
+                                    <field name="ref" string="Tham chiếu"/>
+                                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" readonly="parent_id" force_save="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="industry_id" invisible="not is_company" options="{'no_create': True}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name='internal_notes' string="Ghi chú nội bộ">
+                            <field name="comment" placeholder="Ghi chú nội bộ..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <!-- Action để sử dụng form mới -->
+    <record id="action_partner_form_custom_new" model="ir.actions.act_window">
+        <field name="name">Đối tác (Form mới)</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_partner_form_custom_new"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo một liên hệ mới trong sổ địa chỉ của bạn
+            </p>
+            <p>
+                Odoo giúp bạn theo dõi tất cả hoạt động liên quan đến các liên hệ của bạn.
+            </p>
+        </field>
+    </record>
+</odoo>

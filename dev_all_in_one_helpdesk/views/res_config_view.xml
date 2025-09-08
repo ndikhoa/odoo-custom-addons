@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+     <field name="name">res.config.settings.view.form.inherit</field>
+     <field name="model">res.config.settings</field>
+     <field name="priority" eval="15"/>
+     <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+     <field name="arch" type="xml">
+         <xpath expr="//form" position="inside">
+             <app data-string="Helpdesk" string="Helpdesk" name="dev_all_in_one_helpdesk">
+                <block title="Helpdesk" name="helpdesk">
+                 <div class="row mt16 o_settings_container">
+                     <div class="col-12 col-lg-6 o_setting_box">
+                         <div class="o_setting_left_pane"/>
+                         <div class="o_setting_right_pane">
+                             <span class="o_form_label">Team</span>
+                             <div class="text-muted content-group mt16">
+                                 <field name="team_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                             <span class="o_form_label">Team Head</span>
+                             <div class="text-muted content-group mt16">
+                                 <field name="user_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                             <span class="o_form_label">Source</span>
+                             <div class="text-muted content-group mt16">
+                                 <field name="source_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                             <span class="o_form_label">Draft Stage</span>
+                             <div class="text-muted content-group mt16">
+                                <field name="draft_stage_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                             
+                             <span class="o_form_label">Done Stage</span>
+                             <div class="text-muted content-group mt16">
+                                <field name="done_stage_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                             
+                             <span class="o_form_label">Close Stage</span>
+                             <div class="text-muted content-group mt16">
+                                <field name="close_stage_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                             <span class="o_form_label">Cancel Stage</span>
+                             <div class="text-muted content-group mt16">
+                                <field name="cancel_stage_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                </block>
+                
+<!--                ____________dev_helpdesk_product__________-->
+                <block title="Helpdesk Manage Product" name="helpdesk_block_1">
+<!--                        <setting id="helpdesk_setting_1" title="Helpdesk Manage Product" string="Helpdesk Manage Product">-->
+                            <div class="content-group" name="helpdesk_setting1_div1">
+                                <div class="d-flex">
+                                    <field name="manage_product" class="ml16"/>
+                                    <label for="manage_product" class="o_light_label"/>
+                                </div>
+<!--                                <div class="d-flex">-->
+<!--                                    <field name="catering_cleaning_product_id" class="ml16"/>-->
+<!--                                    <label for="catering_cleaning_product_id" class="o_light_label"/>-->
+<!--                                </div>-->
+                            </div>
+<!--                        </setting>-->
+                    </block>
+                
+                
+<!--   __________helpdesk due reminder________                      -->
+                
+                <block title="Helpdesk Due Reminder" name="helpdesk_due_reminder">
+                    <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box" id="helpdesk_due_reminder">
+                        <div class="o_setting_left_pane">
+                            <field name="helpdesk_due_reminder"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="helpdesk_due_reminder"/>
+                            <div class="text-muted">
+                                Send email to assign user when ticket due.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box" id="helpdesk_due_reminder">
+                        <div class="o_setting_left_pane">
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="reminder_stage_ids"/>
+                            <div class="text-muted">
+<!--                                attrs="{'required':[('helpdesk_due_reminder','=',True)]}"-->
+                                <field name="reminder_stage_ids" widget="many2many_tags"
+                                       options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                       required="helpdesk_due_reminder != False"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </block>
+              
+              
+<!--    ______________helpdesk multi user______________-->
+                <block title="Helpdesk Ticket Multi Users" name="helpdesk_ticket_multi_users">
+                    <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box" id="helpdesk_product">
+                        <div class="o_setting_left_pane">
+                            <field name="allow_multi_user"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="allow_multi_user"/>
+                            <div class="text-muted">
+                                Add Multi users in helpdesk ticket.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </block>
+              
+              
+<!--         __________________________helpdesk notification_______________________     -->
+                <block title="Generate Tickets User Notification" name="Generate Tickets User Notification">
+		        <div class="col-12 col-lg-6 o_setting_box">
+		            <div class="o_setting_left_pane"/>
+		            <div class="o_setting_right_pane">
+		                <span class="o_form_label">Notification User</span>
+		                <div class="text-muted content-group mt16">
+		                     <field name="notification_user_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"  style="width:80%%"/>
+		                </div>
+		                
+		            </div>
+		        </div>
+                    
+                </block>
+              
+<!--              __________________________helpdesk start & end time ________________________________-->
+                <block title="Helpdesk Timesheet Project" name="helpdesk_timesheet_project">
+                    <div class="row mt16 o_settings_container">
+                     <div class="col-12 col-lg-6 o_setting_box">
+                         <div class="o_setting_left_pane"/>
+                         <div class="o_setting_right_pane">
+                             <span class="o_form_label">Project</span>
+                             <div class="text-muted content-group mt16">
+                                 <field name="project_id" class="oe_inline" options="{'no_create': True, 'no_create_edit':True}"/>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                </block>
+                
+<!--                _____________________helpdesk sub ticket_______________________-->
+                <block title="Helpdesk Sub Tickets" name="helpdesk_sub_tickets">
+                    <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box" id="helpdesk_subticket">
+                        <div class="o_setting_left_pane">
+                            <field name="helpdesk_subticket"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="helpdesk_subticket"/>
+                            <div class="text-muted">
+                                Create Sub Tickets from Helpdesk Tickets.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </block>
+              
+                
+                
+                
+             </app>
+         </xpath>
+     </field>
+ </record>
+<!-- Action View-->
+    <record id="action_setting_view" model="ir.actions.act_window">
+        <field name="name">Setting</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="res_config_settings_view_form"/>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'dev_all_in_one_helpdesk', 'bin_size': False}</field>
+    </record>
+
+<!--    Menus-->
+    <menuitem name="Settings" id="sub_menu_setting" parent='menu_helpdesk_configuration' action="action_setting_view" sequence='0' groups="base.group_system"/>
+</odoo>

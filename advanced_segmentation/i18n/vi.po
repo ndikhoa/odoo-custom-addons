@@ -1,0 +1,98 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* advanced_segmentation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: advanced_segmentation
+#: model:ir.module.category,name:advanced_segmentation.module_category_sales
+msgid "Sales"
+msgstr "Bán hàng"
+
+#. module: advanced_segmentation
+#: model:ir.module.name,shortdesc:advanced_segmentation.module_shortdesc
+msgid "Advanced Segmentation"
+msgstr "Phân khúc nâng cao"
+
+#. module: advanced_segmentation
+#: model:ir.module.summary,name:advanced_segmentation.module_summary
+msgid "Advanced customer segmentation and analysis"
+msgstr "Phân khúc khách hàng và phân tích nâng cao"
+
+#. module: advanced_segmentation
+#: model:ir.module.description,name:advanced_segmentation.module_description
+msgid """
+Advanced customer segmentation module for Odoo:
+- Customer segmentation based on multiple criteria
+- Advanced analytics and reporting
+- Custom segmentation rules
+- Integration with sales and marketing
+    """
+msgstr """
+Module phân khúc khách hàng nâng cao cho Odoo:
+- Phân khúc khách hàng dựa trên nhiều tiêu chí
+- Phân tích và báo cáo nâng cao
+- Quy tắc phân khúc tùy chỉnh
+- Tích hợp với bán hàng và tiếp thị
+    """
+
+#. module: advanced_segmentation
+#: model:ir.model.fields,field_description:advanced_segmentation.field_customer_segment__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: advanced_segmentation
+#: model:ir.model.fields,field_description:advanced_segmentation.field_customer_segment__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: advanced_segmentation
+#: model:ir.model.fields,field_description:advanced_segmentation.field_customer_segment__criteria
+msgid "Segmentation Criteria"
+msgstr "Tiêu chí phân khúc"
+
+#. module: advanced_segmentation
+#: model:ir.model.fields,field_description:advanced_segmentation.field_customer_segment__customer_count
+msgid "Customer Count"
+msgstr "Số lượng khách hàng"
+
+#. module: advanced_segmentation
+#: model:ir.model.fields,field_description:advanced_segmentation.field_customer_segment__active
+msgid "Active"
+msgstr "Hoạt động"
+
+#. module: advanced_segmentation
+#: model:ir.actions.act_window,name:advanced_segmentation.action_customer_segment
+msgid "Customer Segments"
+msgstr "Phân khúc khách hàng"
+
+#. module: advanced_segmentation
+#: model:ir.ui.menu,name:advanced_segmentation.menu_customer_segment
+msgid "Customer Segments"
+msgstr "Phân khúc khách hàng"
+
+#. module: advanced_segmentation
+#: model:ir.ui.menu,name:advanced_segmentation.menu_advanced_segmentation
+msgid "Advanced Segmentation"
+msgstr "Phân khúc nâng cao"
+
+#. module: advanced_segmentation
+#: model:ir.ui.menu,name:advanced_segmentation.menu_segmentation_analysis
+msgid "Segmentation Analysis"
+msgstr "Phân tích phân khúc"
+
+#. module: advanced_segmentation
+#: model:ir.ui.menu,name:advanced_segmentation.menu_segmentation_reports
+msgid "Segmentation Reports"
+msgstr "Báo cáo phân khúc"

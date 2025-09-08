@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_ticket" name="Portal My Home : Helpdesk" inherit_id="portal.portal_my_home" priority="20">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/dev_all_in_one_helpdesk/static/description/images/folder.svg'"/>
+                <t t-set="title">Ticket</t>
+                <t t-set="url" t-value="'/my/ticket'"/>
+                <t t-set="placeholder_count" t-value="'ticket_count'"/>
+                <t t-set="text">Check Your Ticket Information</t>
+
+            </t>
+        </xpath>
+    </template>
+    
+     <template id="portal_my_home_menu_ticket" name="Portal layout : Ticket" inherit_id="portal.portal_breadcrumbs" priority="20">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+
+            <li t-if="page_name == 'ticket_tree' or ticket_tree" t-attf-class="breadcrumb-item #{'active '}">
+                <t>Ticket</t>
+            </li>
+			<li t-if="page_name == 'ticket_form'" class="breadcrumb-item active">
+				<a t-attf-href="/my/ticket?{{ keep_query() }}">Ticket</a>
+			</li>
+			<li t-if="page_name == 'ticket_form'" class="breadcrumb-item active">
+		    	<t t-esc="p_name"/>
+			</li>
+
+        </xpath>
+    </template>
+    
+        
+    <template id="portal_my_ticket" name="My Ticket">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Ticket</t>
+            </t>
+            <t t-if="not ticket">
+                <p>There are no Ticket Found.</p>
+            </t>
+            
+            <t t-if="ticket" t-call="portal.portal_table">
+				<t t-foreach="grouped_ticket" t-as="group_tic">
+                    <thead >
+                        <tr t-attf-class="{{'thead-light' if not groupby == 'none' else ''}}" >
+                            <th t-if="groupby == 'none'">Number</th>
+                            <th t-else="">
+                                <t t-if="groupby == 'partner_id'">
+                                    <em class="font-weight-normal text-muted">Customer:</em>
+                                    <span t-field="group_tic[0].sudo().partner_id"/>
+                                </t>
+								<t t-if="groupby == 'type_id'">
+                                    <em class="font-weight-normal text-muted">Ticket Type:</em>
+                                    <span t-field="group_tic[0].sudo().type_id"/>
+                                </t>
+                            </th>
+                            <th class="text-left">Name</th>
+							<th class="text-left">Customer</th>
+                            <th class="text-left">Ticket Type</th>
+                            <th class="text-left">Team</th>
+                            <th class="text-left">Assigned User</th>
+							<th class="text-left">Expected Closing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+				        <t t-foreach="group_tic" t-as="l">
+				            <tr>
+				                <td><a t-att-href="l.get_portal_url()"><t t-esc="l.ticket_sequnce"/></a></td>
+								<td class="text-left"><span t-field="l.name"/></td>
+								<td class="text-left"><span t-field="l.partner_id"/></td>
+				                <td class="text-left"><span t-field="l.type_id" /></td>
+				                <td class="text-left"><span t-field="l.team_id"/></td>
+								<td class="text-left"><span t-field="l.assing_user_id"/></td>
+								<td class="text-left"><span t-field="l.date_deadline"/></td>
+			            	</tr>
+				        </t>
+                   </tbody>
+            </t>   
+            </t>
+            <br/>
+        </t>
+        
+    </template>
+
+
+
+   <template id="ticket_portal_template" name="Ticket Portal Template" inherit_id="portal.portal_sidebar" primary="True">
+
+       <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+           <div class="row mt16 o_portal_sale_sidebar">
+
+			<t t-call="portal.portal_record_sidebar">
+                   <t t-set="classes" t-value="'col-lg-auto d-print-none'"/>
+                   <t t-set="title">
+                       <h5 class="mb-0"><span t-field="ticket_ticket.ticket_sequnce"/></h5>
+
+                   </t>
+                  
+                   <t t-set="entries">
+                       <ul class="list-group list-group-flush flex-wrap flex-row flex-lg-column">
+                           <li class="list-group-item flex-grow-1">
+                               <div class="o_download_pdf btn-toolbar flex-sm-nowrap">
+                                  <div class="btn-group flex-grow-1 mr-1 mb-1 download">
+                <a class="btn btn-secondary btn-block o_download_btn" t-att-href="ticket_ticket.get_portal_url(report_type='pdf', download=True)" title="Download"><i class="fa fa-download"/> Download</a>
+            </div>&#160;&#160;
+           
+            <div class="btn-group flex-grow-1 mb-1 print">
+                <a class="btn btn-secondary btn-block o_print_btn o_portal_invoice_print" t-att-href="ticket_ticket.get_portal_url(report_type='pdf')" id="print_ticket_ticket_report" title="Print" target="_blank"><i class="fa fa-print"/> Print</a>
+            </div>
+                               </div>
+                           </li>
+                           <li class="list-group-item flex-grow-1">
+                               <div class="o_download_pdf btn-toolbar flex-sm-nowrap"></div>
+                           </li>
+                          <li t-if="ticket_ticket.assing_user_id" class="list-group-item flex-grow-1">
+								<h6><small class="text-muted">Responsible</small></h6>
+                                <div class="o_portal_contact_details d-flex flex-column gap-2">
+                                    <div class="d-flex justify-content-start align-items-center gap-2">
+                                       <img class="o_avatar o_portal_contact_img rounded" t-if="ticket_ticket.assing_user_id.image_1920" t-att-src="image_data_uri(ticket_ticket.assing_user_id.image_1920)" alt="Contact"/>
+                                        <img class="o_avatar o_portal_contact_img rounded" t-if="not ticket_ticket.assing_user_id.image_1920" src="/web/static/img/placeholder.png" alt="Contact"/>
+                                        <div class="col pl-0" style="min-width: 150px">
+                                        <span t-field="ticket_ticket.assing_user_id"
+                                              t-options='{"widget": "contact", "fields": ["name", "phone"], "no_marker": True}'/>
+                                        <a href="#discussion" class="small">
+                                            <i class="fa fa-comment"></i>
+                                            Send message
+                                        </a>
+                                    </div>
+                                    </div>
+                                </div>
+                            </li>
+                       </ul>
+                   </t>
+               </t>
+
+
+               <div id="leave_content" class="col-12 col-lg justify-content-end">
+	                <div t-attf-class="card #{'pb-5' if report_type == 'html' else ''}">
+                       <div t-call="dev_all_in_one_helpdesk.ticket_portal_content"/>
+                   </div>
+
+	                <div id="ticket_communication" class="mt-4">
+	                    <h2>Communication</h2>
+						<t t-call="portal.message_thread">
+	                        <t t-set="object" t-value="ticket_ticket"/>
+	                    </t>
+							
+	                </div>
+	            </div>
+           </div>
+       </xpath>
+   </template>
+    
+    <template id="ticket_portal_content" name="Ticket Form">
+		
+		
+    
+        <div t-attf-class="#{'card-body' if report_type == 'html' else ''}">	
+			
+            <div id="informations">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <table width="100%">
+                            <tr>
+                                <td width="35%" style="padding:3px"><b>Name</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.name"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Customer</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px">
+                                    <span t-field="ticket_ticket.partner_id"/>
+                                </td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Email</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.email"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Phone</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.phone"/></td>
+                            </tr>
+                            
+                        </table>
+                    </div>
+                    <div class="col-lg-6">
+                        <table width="100%">
+                            <tr>
+                                <td width="35%" style="padding:3px"><b>State</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.stage_id"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Ticket Type</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.type_id"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Category</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.category_id"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Sub Category</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.sub_category_id"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Source</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.source_id"/></td>
+                            </tr>     
+                        </table>
+                    </div>
+                </div>
+				<h3 id="details">User Info</h3>
+				 <div class="row" string="User Info">
+                    <div class="col-lg-6">
+                        <table width="100%">
+                            <tr>
+                                <td width="35%" style="padding:3px"><b>Team</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.team_id"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Team Head</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.user_id"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Assigned User</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.assing_user_id"/></td>
+                            </tr>
+						</table>
+					</div>
+					<div class="col-lg-6">
+                        <table width="100%">
+                            <tr>
+                                <td width="35%" style="padding:3px"><b>Expected Closing</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.date_deadline"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Priority</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.priority"  widget="priority"/></td>
+                            </tr>
+							<tr>
+                                <td width="35%" style="padding:3px"><b>Tags</b></td>
+                                <td width="5%" style="padding:3px">:</td>
+                                <td width="50%" style="padding:3px"><span t-field="ticket_ticket.helpdesk_tag_ids" widget="many2many_tags"/></td>
+                            </tr>
+						</table>
+					</div>
+				</div>
+            </div>
+            
+        </div>
+    </template>
+    
+</odoo>

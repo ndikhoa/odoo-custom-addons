@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu chính -->
+    <menuitem id="menu_credit_management_root" 
+              name="Quản lý Công nợ"
+              sequence="85"/>
+
+    <!-- Submenu Dashboard -->
+    <menuitem id="menu_credit_dashboard" 
+              name="Dashboard"
+              parent="menu_credit_management_root"
+              action="credit_management_dashboard_action"
+              sequence="10"/>
+
+    <!-- Submenu Khách hàng -->
+    <menuitem id="menu_credit_customers" 
+              name="Khách hàng"
+              parent="menu_credit_management_root"
+              sequence="20"/>
+
+    <menuitem id="menu_credit_customers_all" 
+              name="Tất cả Khách hàng"
+              parent="menu_credit_customers"
+              action="contacts.action_contacts"
+              sequence="10"/>
+
+    <menuitem id="menu_credit_customers_warning" 
+              name="Cảnh báo Công nợ"
+              parent="menu_credit_customers"
+              action="contacts.action_contacts"
+              sequence="20"/>
+
+    <menuitem id="menu_credit_customers_blocked" 
+              name="Bị chặn Công nợ"
+              parent="menu_credit_customers"
+              action="contacts.action_contacts"
+              sequence="30"/>
+
+    <!-- Submenu Lịch sử -->
+    <menuitem id="menu_credit_history" 
+              name="Lịch sử Công nợ"
+              parent="menu_credit_management_root"
+              action="credit_history_action"
+              sequence="30"/>
+
+    <!-- Submenu Báo cáo -->
+    <menuitem id="menu_credit_reports" 
+              name="Báo cáo"
+              parent="menu_credit_management_root"
+              sequence="40"/>
+
+    <!-- Action cho menu cảnh báo -->
+    <record id="action_partners_credit_warning" model="ir.actions.act_window">
+        <field name="name">Khách hàng Cảnh báo Công nợ</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('credit_status', '=', 'warning')]</field>
+        <field name="context">{'search_default_customer': 1}</field>
+    </record>
+
+    <!-- Action cho menu bị chặn -->
+    <record id="action_partners_credit_blocked" model="ir.actions.act_window">
+        <field name="name">Khách hàng Bị chặn Công nợ</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('credit_status', '=', 'blocked')]</field>
+        <field name="context">{'search_default_customer': 1}</field>
+    </record>
+
+    <!-- Cập nhật action cho menu -->
+    <record id="menu_credit_customers_warning" model="ir.ui.menu">
+        <field name="action" ref="action_partners_credit_warning"/>
+    </record>
+
+    <record id="menu_credit_customers_blocked" model="ir.ui.menu">
+        <field name="action" ref="action_partners_credit_blocked"/>
+    </record>
+</odoo>

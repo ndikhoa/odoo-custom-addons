@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!--Kanban-->
+    <record id="view_helpdesk_ticket_dashboard" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.dashboard</field>
+        <field name="model">dev.helpdesk.team</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <kanban class="oe_background_grey o_kanban_dashboard o_account_kanban" create="0">
+                <field name="color"/>
+                <field name="user_id"/>
+                <field name="total_assing_ticket"/>
+                <field name="total_unassing_ticket"/>
+                <field name="open_ticket"/>
+                <templates>
+                   <t t-name="kanban-menu">
+                   <div>
+                            <div role="menuitem" aria-haspopup="true" class="o_no_padding_kanban_colorpicker">
+                                <ul class="oe_kanban_colorpicker" data-field="color" role="popup"/>
+                            </div>
+                            <div class="row" style="margin-left:10px;">
+		                        <div class="col-8 o_kanban_card_manage_section o_kanban_manage_view">
+		                                <h5 role="menuitem" class=" o_kanban_card_manage_title">
+		                                    <span>View</span>
+		                                </h5>
+		                            </div>
+		                            <div>
+		                                    <a type="object" name="get_view_all_team_ticket">Tickets</a>
+		                                </div>
+                                    </div>
+                             </div>
+                        </t>
+                    <t t-name="kanban-box">
+                     <div t-attf-class="#{kanban_color(record.color.raw_value)}" name="sale_dashboard">
+                            <div>
+                                <div t-attf-class="o_kanban_card_header">
+                                    <div class="o_kanban_card_header_title">
+                                        <div class="o_primary">
+                                            <div class="o_kanban_image" style="margin-right:30px !important">
+                                           <!--     <img alt="Avatar" t-att-src="kanban_image('res.users', 'image_1024', record.id.raw_value)"/>-->
+                                                 <img alt="Avatar" t-att-src="kanban_image('res.users', 'image_1024', record.user_id.raw_value)"/>
+                                            </div>
+                                            <a type="object" name="get_view_all_team_ticket">
+                                                <field name="name"/>
+                                            </a>
+                                            <br/>
+                                            <field name="company_id"/>
+                                        </div>
+<!--                                        <div class="o_secondary" style="padding:10px">-->
+<!--                                            <field class="o_secondary" name="company_id"/>-->
+<!--                                        </div>-->
+                                    </div>
+                                 <!--   <div class="o_kanban_manage_button_section">
+                                        <a class="o_kanban_manage_toggle_button" href="#">
+                                            <i class="fa fa-ellipsis-v" aria-label="Selection" role="img" title="Selection"/>
+                                        </a>
+                                    </div>-->
+                                </div>
+
+                                <div class="container o_kanban_card_content">
+                                    <br/>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-1">
+<!--                                            <div t-if="record.total_sale_quotations.raw_value &gt; 0" class="row">-->
+<!--                                                <field name="sale_quotation_total"/>-->
+<!--                                            </div>-->
+                                        </div>
+                                        <div class="col-5">
+                                            <div t-if="record.total_assing_ticket.raw_value &gt; 0" class="row">
+                                                <a name="action_view_assing_tickets" type="object">
+                                                    &#160;&#160;Assinged Tickets(<field name="total_assing_ticket"/>)
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                           <!-- <div t-if="record.total_unassing_ticket.raw_value &gt; 0" class="row">
+                                                <a name="action_view_unassing_tickets" type="object">
+                                                    &#160;&#160;Unassigned Tickets(<field name="total_unassing_ticket"/>)
+                                                </a>
+                                            </div>-->
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-1">
+                                        </div>
+                                        <div class="col-5">
+                                            <div t-if="record.total_unassing_ticket.raw_value &gt; 0" class="row">
+                                                <a name="action_view_unassing_tickets" type="object">
+                                                    &#160;&#160;Unassigned Tickets(<field name="total_unassing_ticket"/>)
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                         <div class="col-4" >
+                                          
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-1">
+                                        </div>
+                                        <div class="col-5">
+                                            <div t-if="record.open_ticket.raw_value &gt; 0" class="row">
+                                                <a name="action_view_open_tickets" type="object">
+                                                    &#160;&#160;Open Tickets(<field name="open_ticket"/>)
+                                                 </a>
+                                            </div>
+                                        </div>
+                                        <div class="col-4" >
+                                            <button style="text-align:right;width:92px" class="btn btn-primary" name="create_new_ticket" type="object">
+                                                New Tickets
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!--Action-->
+    <record id="action_helpdesk_ticket_dashboard" model="ir.actions.act_window">
+        <field name="name">Tickets</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.team</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_helpdesk_ticket_dashboard"/>
+    </record>
+    <!--Menus-->
+    <menuitem name="Ticket Dashboard"
+              id="menu_helpdesk_ticket_dashboard_kanban"
+              parent="dev_all_in_one_helpdesk.menu_helpdesk_root"
+              action="action_helpdesk_ticket_dashboard"
+              sequence="1"/>
+</odoo>

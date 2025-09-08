@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+            <!--	Team Default Data Field	-->
+            
+       <record id="team_record_1" model="dev.helpdesk.team">
+		    <field name="name">A</field>
+		    <field name="user_id" ref="base.user_admin"/>
+       </record>
+       <record id="team_record_2" model="dev.helpdesk.team">
+		    <field name="name">B</field>
+		    <field name="user_id" ref="base.user_demo"/>
+       </record>
+       <record id="team_record_3" model="dev.helpdesk.team">
+		    <field name="name">C</field>
+		    <field name="user_id" ref="base.user_demo"/>
+       </record>
+       <record id="team_record_4" model="dev.helpdesk.team">
+		    <field name="name">D</field>
+		    <field name="user_id" ref="base.user_admin"/>
+       </record>
+       
+             <!--	Ticket Type Default Data Field	-->
+            
+       <record id="ticket_type_record_1" model="dev.helpdesk.ticket.type">
+		    <field name="name">ABC</field>
+       </record>
+       <record id="ticket_type_record_2" model="dev.helpdesk.ticket.type">
+		    <field name="name">DEF</field>
+       </record>
+       <record id="ticket_type_record_3" model="dev.helpdesk.ticket.type">
+		    <field name="name">GHI</field>
+       </record>
+       <record id="ticket_type_record_4" model="dev.helpdesk.ticket.type">
+		    <field name="name">JKL</field>
+       </record>
+       
+       
+              <!--	Subject Default Data Field	-->
+            
+       <record id="subject_record_1" model="dev.helpdesk.subject">
+		    <field name="name">X</field>
+       </record>
+       <record id="subject_record_2" model="dev.helpdesk.subject">
+		    <field name="name">Y</field>
+       </record>
+       <record id="subject_record_3" model="dev.helpdesk.subject">
+		    <field name="name">Z</field>
+       </record>
+       <record id="subject_record_4" model="dev.helpdesk.subject">
+		    <field name="name">W</field>
+       </record>
+       
+              <!--	Tag Default Data Field	-->
+            
+       <record id="tag_record_1" model="dev.helpdesk.tags">
+		    <field name="name">MNO</field>
+		    <field name="color">1</field>
+       </record>
+       <record id="tag_record_2" model="dev.helpdesk.tags">
+		    <field name="name">PQR</field>
+		    <field name="color">2</field>
+       </record>
+       <record id="tag_record_3" model="dev.helpdesk.tags">
+		    <field name="name">STU</field>
+		    <field name="color">3</field>
+       </record>
+       <record id="tag_record_4" model="dev.helpdesk.tags">
+		    <field name="name">XYZ</field>
+		    <field name="color">4</field>
+       </record>
+       
+              
+       
+               <!--	Categories Default Data Field	-->
+            
+       <record id="categoris_record_1" model="dev.helpdesk.categories">
+		    <field name="name">Categories 1</field>
+       </record>
+       <record id="categoris_record_2" model="dev.helpdesk.categories">
+		    <field name="name">Categories 2</field>
+       </record>
+       <record id="categoris_record_3" model="dev.helpdesk.categories">
+		    <field name="name">Categories 3</field>
+       </record>
+       <record id="categoris_record_4" model="dev.helpdesk.categories">
+		    <field name="name">Categories 4</field>
+       </record>
+       
+       
+               <!--	Sub Categories Default Data Field	-->
+            
+<!--       <record id="sub_categoris_record_1" model="dev.helpdesk.categories">-->
+<!--		    <field name="name">Sub Cate 01</field>-->
+<!--       </record>-->
+<!--       <record id="sub_categoris_record_2" model="dev.helpdesk.categories">-->
+<!--		    <field name="name">Sub Cate 02</field>-->
+<!--       </record>-->
+<!--       <record id="sub_categoris_record_3" model="dev.helpdesk.categories">-->
+<!--		    <field name="name">Sub Cate 03</field>-->
+<!--       </record>-->
+<!--       <record id="sub_categoris_record_4" model="dev.helpdesk.stages">-->
+<!--		    <field name="name">Sub Cate 04</field>-->
+<!--       </record>-->
+<!--       -->
+               <!--	Source Default Data Field	-->
+            
+       <record id="source_record_1" model="dev.helpdesk.source">
+		    <field name="name">Source 01</field>
+       </record>
+       <record id="source_record_2" model="dev.helpdesk.source">
+		    <field name="name">Source 02</field>
+       </record>
+       <record id="source_record_3" model="dev.helpdesk.source">
+		    <field name="name">Source 03</field>
+       </record>
+       <record id="source_record_4" model="dev.helpdesk.source">
+		    <field name="name">Source 04</field>
+       </record>
+</odoo>

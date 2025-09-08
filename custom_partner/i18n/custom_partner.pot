@@ -1,0 +1,296 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* custom_partner
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-15 07:43+0000\n"
+"PO-Revision-Date: 2025-08-15 07:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "<span invisible=\"not is_company\">Địa chỉ</span>"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid ""
+"<span>Sử dụng để tổ chức thông tin liên hệ của nhân viên trong một công ty "
+"(VD: CEO, CFO, ...).</span>"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "<span>Địa chỉ khác cho công ty (VD: chi nhánh, ...)</span>"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid ""
+"<span>Địa chỉ ưu tiên cho tất cả giao hàng. Được chọn mặc định khi bạn giao "
+"đơn hàng thuộc công ty này.</span>"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid ""
+"<span>Địa chỉ ưu tiên cho tất cả hóa đơn. Được chọn mặc định khi bạn lập hóa"
+" đơn cho đơn hàng thuộc công ty này.</span>"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Bán hàng"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Bán hàng & Mua hàng"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model,name:custom_partner.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Contact image"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model,name:custom_partner.model_customer_segment
+#: model:ir.model.fields,field_description:custom_partner.field_res_partner__customer_segment_id
+#: model:ir.model.fields,field_description:custom_partner.field_res_users__customer_segment_id
+msgid "Customer Segment"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__description
+msgid "Description"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Di động:"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields.selection,name:custom_partner.selection__res_partner__gender__female
+msgid "Female"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_res_partner__gender
+#: model:ir.model.fields,field_description:custom_partner.field_res_users__gender
+msgid "Gender"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Ghi chú nội bộ"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Ghi chú nội bộ..."
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__id
+msgid "ID"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Khác"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Liên hệ & Địa chỉ"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Liên hệ / Địa chỉ"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields.selection,name:custom_partner.selection__res_partner__gender__male
+msgid "Male"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Mua hàng"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Mã bưu điện"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.actions.act_window,help:custom_partner.action_partner_form_custom_new
+msgid ""
+"Odoo giúp bạn theo dõi tất cả hoạt động liên quan đến các liên hệ của bạn."
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Quốc gia"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.model.fields,field_description:custom_partner.field_customer_segment__name
+msgid "Segment Name"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Tham chiếu"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Thành phố"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Tên công ty..."
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Tên liên hệ"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Tạo công ty"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.actions.act_window,help:custom_partner.action_partner_form_custom_new
+msgid "Tạo một liên hệ mới trong sổ địa chỉ của bạn"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Tỉnh/Thành"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: \"B2B\", \"VIP\", \"Tư vấn\", ..."
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: 0123456789"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: Công ty ABC"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: Giám đốc kinh doanh"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: Nguyễn Văn A"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: https://www.example.com"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: Ông"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "VD: Địa chỉ mới"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Website"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Điện thoại:"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Đã lưu trữ"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Đường 2..."
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Đường..."
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Địa chỉ"
+msgstr ""
+
+#. module: custom_partner
+#: model_terms:ir.ui.view,arch_db:custom_partner.view_partner_form_custom_new
+msgid "Đối tác"
+msgstr ""
+
+#. module: custom_partner
+#: model:ir.actions.act_window,name:custom_partner.action_partner_form_custom_new
+msgid "Đối tác (Form mới)"
+msgstr ""

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+	 <!--form view-->
+    <record id="view_helpdesk_sla_policy_form" model="ir.ui.view">
+        <field name="name">view.helpdesk.sla.policy.form</field>
+        <field name="model">dev.helpdesk.sla</field>
+        <field name="arch" type="xml">
+            <form string="SLA Policy">
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                         <button name="action_view_ticket" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                 invisible="ticket_count == 0"
+                                 >
+                            <field name="ticket_count" widget="statinfo" string="Tickets"/>
+                        </button>
+                        
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            invisible="active != False"
+                            />
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Close urgent tickets within 36 hours"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <separator colspan="2" string="Apply on"/>
+                            <field name="team_id"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="ticket_type_id" widget="selection"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+
+                            <separator colspan="2" string="Target" class="mt32"/>
+                            <field name="target_type" widget="radio" invisible="1"/>
+                            <div class="o_td_label">
+                                <label string="Reach Stage" for="stage_id"
+                               invisible="target_type == 'assigning' "
+                                />
+                                <label string="Applies To Stage" for="stage_id"
+                                   invisible="target_type == 'stage' "
+                                       />
+                            </div>
+                            <field name="stage_id" nolabel="1"
+                                   required="target_type == 'stage'"
+                                   />
+                            <div class="o_td_label">
+                                <label for="time_days" string="Reach In"
+                                    invisible="target_type == 'assigning' "
+                               />
+                                <label for="time_days" string="Within"
+                                       invisible="target_type == 'stage' "
+                                       />
+                            </div>
+                            <div class="o_row">
+                                <field name="time_days"/> days<br/>
+                                <field name="time_hours"/> hours<br/>
+                                <field name="time_minutes"/> minutes<br/>
+                            </div>
+                        </group>
+                    </group>
+                    <field name="desc" placeholder="Description of the policy..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!--tree View-->
+    <record id="view_helpdesk_sla_policy_tree" model="ir.ui.view">
+        <field name="name">view.helpdesk.sla.policy.list</field>
+        <field name="model">dev.helpdesk.sla</field>
+        <field name="arch" type="xml">
+            <list string="SLA Policy">
+                <field name="name"/>
+                <field name="team_id"/>
+                <field name="priority" widget="priority"/>
+                <field name="ticket_type_id"/>
+                <field name="stage_id"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="search_sla_policy_view" model="ir.ui.view">
+        <field name="name">search.sla.policy.view</field>
+        <field name="model">dev.helpdesk.sla</field>
+        <field name="arch" type="xml">
+            <search string="Tags">
+                <field name="name" filter_domain="[('name','ilike',self)]" string="Name"/>
+            	<field name="tag_ids" string='Tags'/>
+                <separator/>
+                <filter name="Low" string="" domain="[('priority','=','0')]"/>
+                <filter name="Medium" string="" domain="[('priority','=','1')]"/>
+                <filter name="High" string="" domain="[('priority','=','2')]"/>
+                <filter name="Very High" string="" domain="[('priority','=','3')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                
+                <!--Group By-->
+                <group expand="0" string="Group By" colspan="16">
+                    <filter name="team_id" string="Team" context="{'group_by':'team_id'}"/>
+                    <filter name="ticket_type_id" string="Type" context="{'group_by':'ticket_type_id'}"/>
+                    <filter name="priority" string="Priority" context="{'group_by':'priority'}"/>
+                    <filter name="stage_id" string="Stage" context="{'group_by':'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!--Action View-->
+    <record id="action_helpdesk_sla_policy" model="ir.actions.act_window">
+        <field name="name">SLA Policy</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.sla</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--Menus-->
+    <menuitem name="SLA Policy" id="menu_dev_helpdesk_policy" parent='menu_helpdesk_configuration' action="action_helpdesk_sla_policy" sequence='6'/>   
+</odoo>

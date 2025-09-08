@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<odoo>
+     <template id="dev_helpdesk_sig_portal" name="Helpdesk Portal" inherit_id="dev_all_in_one_helpdesk.ticket_portal_template" >
+		<xpath expr="//div[@class='row mt16 o_portal_sale_sidebar']" position="before">
+				<div role="dialog" class="modal fade" id="modalaccept">
+		            <div class="modal-dialog">
+						<form id="accept" method="POST" t-att-data-order-id="ticket_ticket.id" t-att-data-token="ticket_ticket.access_token" class="js_accept_json modal-content js_website_submit_form">
+		                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+		                    <header class="modal-header">
+		                        <h4 class="modal-title">Confirm Authentication</h4>
+		                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">&amp;times;</button>
+		                    </header>
+		                    
+		                    <main class="modal-body">
+		                        <t t-call="portal.signature_form">
+		                                    <t t-set="call_url" t-value="ticket_ticket.get_portal_url(suffix='/accept')"/>
+		                                    <t t-set="default_name" t-value="ticket_ticket.assing_user_id.name"/>
+		                        </t>
+		                        
+		                    </main>
+		                </form>
+		            </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@class='o_download_pdf btn-toolbar flex-sm-nowrap']" position="before">
+			<a  role="button" class="btn btn-primary btn-block mb8" data-bs-toggle="modal" t-if="not ticket_ticket.signature"  data-bs-target="#modalaccept" href="#">
+                    		<i class="fa fa-check"/> Sign &amp; Accept
+			</a>	
+		<!---	<a role="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalclose" href="#"><i class="fa fa-check"/> Close </a> -->
+        </xpath>
+        
+    </template>
+    <template id="dev_helpdesk_sig_body" name="Helpdesk Portal" inherit_id="dev_all_in_one_helpdesk.ticket_portal_content" >
+        <xpath expr="//div[@class='row'][2]//div[@class='col-lg-6'][2]//table" position="after">
+            <br/>
+            <t t-if="ticket_ticket.signature_name">
+			    <h5>Signature</h5>
+			    <img t-att-src="image_data_uri(ticket_ticket.signature)" style="max-height: 6rem; max-width: 100%;"/>
+			    <p t-field="ticket_ticket.signature_name"/>
+		    </t>
+        </xpath>
+    </template>
+    
+</odoo>

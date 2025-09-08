@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+
+    <!--tree View-->
+    <record id="tree_tickets_type_view" model="ir.ui.view">
+        <field name="name">list.tickets.type.view</field>
+        <field name="model">dev.helpdesk.ticket.type</field>
+        <field name="arch" type="xml">
+            <list string="Tickets Type" editable='bottom'>
+                <field name="name" required='1'/> 
+            </list>
+        </field>
+    </record>
+
+    <!--Action View-->
+    <record id="action_tickets_type_view" model="ir.actions.act_window">
+        <field name="name">Tickets Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.ticket.type</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!--Menus-->
+    <menuitem name="Configuration" id="menu_helpdesk_configuration" parent='menu_helpdesk_root' sequence='100'/>
+    <menuitem name="Ticket Type" id="sub_menu_tickets_type" parent='menu_helpdesk_configuration' action="action_tickets_type_view" sequence='3'/>   
+</odoo>

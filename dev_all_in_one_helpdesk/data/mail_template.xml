@@ -1,0 +1,310 @@
+<?xml version="1.0"?>
+<odoo>
+
+
+
+
+<!--#  __________helpdesk notification________ -->
+
+   <record id="mail_template_user_notification" model="mail.template">
+            <field name="name">New Ticket User Notification</field>
+          <!--  <field name="email_from">{{object.company_id.email and '%s &lt;%s&gt;' % (object.company_id.name, object.company_id.email) or ''ss}}</field>-->
+               <!-- <field name="email_from">{{object.company_id and object.company_id.email or ''}}</field> -->
+            <field name="subject">New Ticket Generated: {{object.ticket_sequnce}}</field>
+            <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html"><![CDATA[
+            	<p><b>Dear</b>,</p>
+            	<p></p>
+            	<p> new ticket is created with  <b><i> <span t-esc="object.ticket_sequnce"/></i></b Number></p>
+            	<p>Please Check ticket</p>
+            	<p></p>
+            	<b>Regards,</b><br/>
+            	<span t-esc="object.company_id.name"/>
+                ]]></field>
+   </record>
+
+
+
+
+<!--#  __________helpdesk due reminder________   -->
+
+   <record id="dev_helpdesk_tickit_reminder_template" model="mail.template">
+            <field name="name">Due Ticket Notification</field>
+            <field name="email_from">{{(object.company_id.email and '%s &lt;%s&gt;' % (object.company_id.name, object.company_id.email) or '')}}</field>
+            <field name="subject">{{(object.ticket_sequnce)}} Ticket Due Notification</field>
+            <field name="partner_to">{{object.assing_user_id.partner_id.id }}</field>
+            <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html"><![CDATA[
+
+               <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 14px; color: rgb(34, 34, 34); background-color: #FFF;">
+               	<p>Dear <t t-out="object.assing_user_id.name">,</p>
+               	<p>This bellow Ticket are due on <b> <t t-out="object.get_due_date()"></b> Date,</p>
+               	<p><b>Ticket Number</b> : <t t-out="object.ticket_sequnce"><br/> 
+               	<b>Name</b> : <t t-out="object.name"> <br/>
+               	<b>State</b> : <t t-out="object.stage_id.name"> </p> 
+           </div>
+                
+                ]]></field>
+         </record>
+
+
+
+
+    <record id="email_template_helpdesk_ticket_send" model="mail.template">
+        <field name="name">Ticket Details</field>
+        <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+        <field name="email_from">{{object.user_id.email_formatted or user.email_formatted}}</field>
+        <field name="partner_to">{{object.partner_id.id}}</field>
+        <field name="subject">Details of {{object.name}}</field>
+        <field name="body_html"><![CDATA[
+            <div style="background-color:#F3F5F6;color:#515166;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding-top:5px;padding-left:30px;padding-bottom:5px;padding-right:30px;">
+                Dear <span t-esc="object.sudo().partner_id.name or 'Madam/Sir'"/>,
+                <br /><br />
+                Your ticket <b><span t-esc="object.ticket_sequnce"/></b> request has been received successfully.
+                <br/>
+                Your issue is <b><span t-esc="object.name"/></b>
+                <br/>
+                <br/>
+                Our team will resolve your issue as soon as possible
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                Do not hesitate to contact us if you have any questions.
+             </div>
+        ]]></field>
+    </record>
+
+
+    <!--Email template -->
+    <record id="mail_template_new_stage" model="mail.template">
+        <field name="name">Ticket Create Mail Template</field>
+        <field name="email_from">{{object.company_id.email or ''}}</field>
+        <field name="subject">Ticket {{object.ticket_sequnce}} Created</field>
+        <field name="partner_to">{{object.partner_id.id}}</field>
+        <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+        <field name="body_html"><![CDATA[
+            	<p><b>Dear</b>,</p>
+            	<p></p>
+            	<p> Your new ticket is created with  <b><i><span t-esc="object.ticket_sequnce"/> </i></b Number></p>
+            	
+            	<b>Regards,</b><br/>
+            	<span t-esc="object.company_id.name"/>
+                ]]></field>
+    </record>
+
+    <record id="new_helpdesk_ticket_request_email_template" model="mail.template">
+        <field name="name">Ticket: Reception Acknowledgment</field>
+        <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+        <field name="subject">{{object.display_name}}</field>
+        <field name="email_from">{{object.user_id.email_formatted or user.email_formatted}}</field>
+        <!--<field name="email_to">{{object.email if not object.sudo().partner_id.email or object.sudo().partner_id.email
+            != object.email else ''}}
+        </field>
+        <field name="partner_to">{{object.partner_id.id if object.sudo().partner_id.email and
+            object.sudo().partner_id.email == object.email else ''}}
+        </field>-->
+       <field name="email_to">{{ object.email if not object.sudo().partner_id.email or object.sudo().partner_id.email != object.email else '' }}</field>
+<field name="partner_to">{{ object.partner_id.id if object.sudo().partner_id.email and object.partner_id.sudo().email == object.email else '' }}</field>
+        <field name="body_html" type="xml">
+            <div>
+                Dear <span t-esc="object.sudo().partner_id.name or 'Madam/Sir'"/>,
+                <br/>
+                <br/>
+                Your request
+                 <b>
+            <span t-out="object.name or ''"/>
+        </b>,
+               <!-- <t t-if="object.get_portal_url()">
+                    <a href="/my/ticket/{{object.id}}/{{object.access_token}}">
+                        <span t-esc="object.name"/>
+                    </a>
+                </t>-->
+                has been received and is being reviewed by our
+                <spna t-esc="object.team_id.name or ''"/>
+                team.
+                The reference of your ticket is<spna t-esc="object.ticket_sequnce"/>.
+                <br/>
+                <br/>
+
+                <div style="text-align: center; margin: 16px 0px 16px 0px;">
+                    <a t-attf-href="{{object.get_portal_url()}}"
+                       style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
+                        View the ticket
+                    </a>
+                    <br/>
+                    
+                    
+
+                </div>
+
+                To add additional comments, reply to this email.
+                <br/>
+                <br/>
+
+                Thank you,
+                <br/>
+                <br/>
+                <spna t-esc="object.team_id.name or 'Helpdesk'"/>Team.
+
+            </div>
+        </field>
+    </record>
+	 <record id="done_helpdesk_ticket_request_email_template" model="mail.template">
+		    <field name="name">Ticket: Done</field>
+		    <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+		    <field name="subject">{{object.display_name}} Ticket Done</field>
+		    <field name="email_from">{{object.user_id.email_formatted or user.email_formatted}}</field>
+              <field name="email_to">{{object.email if not object.sudo().partner_id.email or object.sudo().partner_id.email != object.email else ''}}</field>
+		    <field name="partner_to">{{object.partner_id.id if object.sudo().partner_id.email and object.sudo().partner_id.email == object.email else ''}}</field>
+		    <field name="body_html" type="xml">
+	    <div>
+		Dear <spna t-esc="object.sudo().partner_id.name or 'Madam/Sir'"/>,<br /><br />
+		This automatic message informs you that we have closed your ticket reference <b><span t-esc="object.ticket_sequnce"/></b>.
+		We hope that the services provided have met your expectations.
+		If you have any more questions or comments, don't hesitate to reply to this e-mail to re-open your ticket.<br /><br />
+		Thank you for your cooperation.<br />
+		Kind regards,<br /><br />
+		<b><span t-esc="object.team_id.name or 'Helpdesk'" /></b> Team.
+	    </div>
+		    </field>
+		</record>
+	    
+
+
+    <record id="solve_helpdesk_ticket_request_email_template" model="mail.template">
+        <field name="name">Ticket: Close</field>
+        <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+        <field name="subject">{{object.display_name}} Ticket Close</field>
+        <field name="email_from">{{object.user_id.email_formatted or user.email_formatted}}</field>
+		    <field name="email_to">{{object.email if not object.sudo().partner_id.email or object.sudo().partner_id.email != object.email else ''}}</field>
+		    <field name="partner_to">{{object.partner_id.id if object.sudo().partner_id.email and object.sudo().partner_id.email == object.email else ''}}</field>
+        <field name="body_html" type="xml">
+            <div>
+                Dear <span t-esc="object.sudo().partner_id.name or 'Madam/Sir'"/>,
+                <br/>
+                <br/>
+                This automatic message informs you that we have closed your ticket reference <b><span
+                    t-esc="object.ticket_sequnce"/></b>.
+                We hope that the services provided have met your expectations.
+                If you have any more questions or comments, don't hesitate to reply to this e-mail to re-open your
+                ticket.
+                <br/>
+                <br/>
+                Thank you for your cooperation.
+                <br/>
+                Kind regards,
+                <br/>
+                <br/>
+               <b> <span t-esc="object.team_id.name or 'Helpdesk'"/></b> Team.
+            </div>
+        </field>
+    </record>
+
+    <!-- Mail sent to request a rating for a task -->
+    
+       <record id="rating_helpdesk_ticket_request_email_template" model="mail.template">
+            <field name="name">Ticket: Rating Request</field>
+            <field name="model_id" ref="dev_all_in_one_helpdesk.model_dev_helpdesk_ticket"/>
+            <field name="subject">{{object.company_id.name}}: Satisfaction Survey</field>
+            <field name="email_from">{{ (object._rating_get_operator().email_formatted if object._rating_get_operator() else user.email_formatted) }}</field>
+            <field name="partner_to" >{{ object._rating_get_partner().id }}</field>
+            <field name="body_html" type="html">
+
+            <div>
+                <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+                <t t-set="partner" t-value="object._rating_get_partner()"/>
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="width:100%; margin:0px auto;">
+                    <tbody>
+                        <tr>
+                            <td valign="top" style="font-size: 13px;">
+                                Hello <t t-out="partner.name or ''">Brandon Freeman</t>,
+                                <br/>
+                                <br/>
+                                Please take a moment to rate our services related to the Ticket "
+                                <strong>
+                                    <span t-out="object.name"/>
+                                </strong>
+                                "
+                                <t t-if="object.assing_user_id">
+                                    assigned to
+                                    <strong>
+                                        <span t-out="object.assing_user_id.name"/>
+                                    </strong>
+                                    .
+                                    <br/>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">
+                                <table border="0" cellpadding="0" cellspacing="0" width="650"
+                                       summary="o_mail_notification" style="width:100%; margin: 32px 0px 32px 0px;">
+                                    <tr>
+                                        <td style="font-size: 13px;">
+                                            <strong>Tell us how you feel about our service</strong>
+                                            <br/>
+                                            <span style="text-color: #888888">(click on one of these smileys)</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 13px;">
+                                            <table style="width:100%;text-align:center;">
+                                                <tr>
+                                                    <td>
+                                                        <a t-attf-href="/rate/{{ access_token }}/5">
+                                                            <img alt="Satisfied"
+                                                                 src="/rating/static/src/img/rating_5.png"
+                                                                 title="Satisfied"/>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a t-attf-href="/rate/{{ access_token }}/3">
+                                                            <img alt="Not satisfied"
+                                                                 src="/rating/static/src/img/rating_3.png"
+                                                                 title="Not satisfied"/>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a t-attf-href="/rate/{{ access_token }}/1">
+                                                            <img alt="Highly Dissatisfied"
+                                                                 src="/rating/static/src/img/rating_1.png"
+                                                                 title="Highly Dissatisfied"/>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top" style="font-size: 13px;">
+                                We appreciate your feedback. It helps us to improve continuously.
+                                <br/>
+                                <span style="margin: 0px 0px 0px 0px; font-size: 12px; opacity: 0.5; color: #454748;">
+                                    This customer survey has been sent because your task has been moved to the stage
+                                    <b>
+                                        <span t-esc="object.stage_id.name"/>
+                                    </b>
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </field>
+    </record>
+
+</odoo>
+        
+        
+        
+      
+        
+        
+    

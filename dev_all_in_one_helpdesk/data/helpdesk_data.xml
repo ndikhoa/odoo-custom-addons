@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+        <record id="mt_ticket_rating" model="mail.message.subtype">
+            <field name="name">Ticket Rating</field>
+            <field name="res_model">dev.helpdesk.ticket</field>
+            <field name="default" eval="True"/>
+            <field name="description">Ratings</field>
+        </record>
+        
+        <!--	Stages Default Data Field	-->
+            
+       <record id="stages_record_1" model="dev.helpdesk.stages">
+		    <field name="name">New</field>
+		    <field name="sequence">0</field>
+		    <field name="mail_template_id" ref="dev_all_in_one_helpdesk.new_helpdesk_ticket_request_email_template"/>
+       </record>
+       <record id="stages_record_2" model="dev.helpdesk.stages">
+		    <field name="name">In Progress</field>
+		    <field name="sequence">1</field>
+       </record>
+       <record id="stages_record_3" model="dev.helpdesk.stages">
+		    <field name="name">on Hold</field>
+		    <field name="sequence">2</field>
+       </record>
+       <record id="stages_record_4" model="dev.helpdesk.stages">
+		    <field name="name">Reopened</field>
+		    <field name="sequence">3</field>
+       </record>
+       
+       <record id="stages_record_5" model="dev.helpdesk.stages">
+		    <field name="name">Cancelled</field>
+		    <field name="sequence">6</field>
+       </record>
+       
+       <record id="stages_record_6" model="dev.helpdesk.stages">
+		    <field name="name">Done</field>
+		    <field name="sequence">4</field>
+		    <field name="mail_template_id" ref="dev_all_in_one_helpdesk.done_helpdesk_ticket_request_email_template"/>
+       </record>
+       
+       <record id="stages_record_7" model="dev.helpdesk.stages">
+		    <field name="name">Closed</field>
+		    <field name="sequence">5</field>
+		    <field name="mail_template_id" ref="dev_all_in_one_helpdesk.solve_helpdesk_ticket_request_email_template"/>
+		    <field name="rating_template_id" ref="dev_all_in_one_helpdesk.rating_helpdesk_ticket_request_email_template"/>
+       </record>
+       
+</odoo>

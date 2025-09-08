@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mở rộng form view Sale Order -->
+    <record id="sale_order_form_credit_view" model="ir.ui.view">
+        <field name="name">sale.order.form.credit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm thông tin công nợ sau partner_id -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="partner_credit_limit" invisible="1"/>
+                <field name="partner_current_debt" invisible="1"/>
+                <field name="partner_available_credit" invisible="1"/>
+                <field name="partner_credit_status" invisible="1"/>
+                <field name="credit_check_warning" invisible="1"/>
+            </xpath>
+
+            <!-- Thêm group thông tin công nợ -->
+            <xpath expr="//group[@name='sale_info']" position="after">
+                <group string="Thông tin Công nợ Khách hàng" name="credit_info"
+                       attrs="{'invisible': [('partner_id', '=', False)]}">
+                    <field name="partner_credit_limit" readonly="1" widget="monetary"/>
+                    <field name="partner_current_debt" readonly="1" widget="monetary"/>
+                    <field name="partner_available_credit" readonly="1" widget="monetary"/>
+                    <field name="partner_credit_status" readonly="1"/>
+                </group>
+            </xpath>
+
+            <!-- Thêm cảnh báo công nợ -->
+            <xpath expr="//sheet" position="inside">
+                <div class="alert alert-warning" role="alert" 
+                     attrs="{'invisible': [('credit_check_warning', '=', False)]}">
+                    <strong>⚠️ Cảnh báo Công nợ:</strong><br/>
+                    <field name="credit_check_warning" nolabel="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List view Sale Order với thông tin công nợ -->
+    <record id="sale_order_tree_credit_view" model="ir.ui.view">
+        <field name="name">sale.order.tree.credit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="partner_credit_status" optional="hide"/>
+                <field name="partner_current_debt" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mở rộng form view khách hàng -->
+    <record id="res_partner_form_credit_view" model="ir.ui.view">
+        <field name="name">res.partner.form.credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm tab Công nợ -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Quản lý Công nợ" name="credit_management" 
+                      attrs="{'invisible': [('is_company', '=', False), ('parent_id', '!=', False)]}">
+                    <group>
+                        <group string="Thông tin Hạn mức">
+                            <field name="credit_limit" widget="monetary"/>
+                            <field name="current_debt" widget="monetary" readonly="1"/>
+                            <field name="available_credit" widget="monetary" readonly="1"/>
+                            <field name="credit_status" readonly="1"/>
+                        </group>
+                        <group string="Trạng thái">
+                            <field name="currency_id" invisible="1"/>
+                            <!-- Widget progress bar cho hạn mức -->
+                            <div class="o_field_widget" attrs="{'invisible': [('credit_limit', '=', 0)]}">
+                                <label string="Mức sử dụng hạn mức"/>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar" 
+                                         role="progressbar" 
+                                         t-att-style="'width: ' + str(min(100, max(0, (current_debt / credit_limit * 100) if credit_limit > 0 else 0))) + '%;'"
+                                         t-att-class="'progress-bar-' + ('danger' if credit_status == 'blocked' else 'warning' if credit_status == 'warning' else 'success')">
+                                        <span t-esc="'{:.1f}%'.format((current_debt / credit_limit * 100) if credit_limit > 0 else 0)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                    
+                    <!-- Lịch sử công nợ -->
+                    <group string="Lịch sử Công nợ">
+                        <field name="credit_history_ids" nolabel="1">
+                            <tree editable="bottom" create="false" delete="false">
+                                <field name="date"/>
+                                <field name="description"/>
+                                <field name="amount" widget="monetary"/>
+                                <field name="reference_name"/>
+                                <field name="user_id"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- Thêm thông tin công nợ vào phần header -->
+            <xpath expr="//sheet/div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_credit_history" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-history"
+                        attrs="{'invisible': [('is_company', '=', False), ('parent_id', '!=', False)]}">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="current_debt" widget="monetary"/>
+                        </span>
+                        <span class="o_stat_text">Công nợ</span>
+                    </div>
+                </button>
+                
+                <button name="action_view_sale_orders" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-shopping-cart"
+                        attrs="{'invisible': [('is_company', '=', False), ('parent_id', '!=', False)]}">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="sale_order_count"/>
+                        </span>
+                        <span class="o_stat_text">Đơn hàng</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List view với thông tin công nợ -->
+    <record id="res_partner_tree_credit_view" model="ir.ui.view">
+        <field name="name">res.partner.tree.credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="credit_limit" optional="hide"/>
+                <field name="current_debt" optional="show"/>
+                <field name="credit_status" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search view với filter công nợ -->
+    <record id="res_partner_search_credit_view" model="ir.ui.view">
+        <field name="name">res.partner.search.credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='supplier']" position="after">
+                <separator/>
+                <filter name="has_credit_limit" string="Có hạn mức công nợ" 
+                        domain="[('credit_limit', '>', 0)]"/>
+                <filter name="credit_warning" string="Cảnh báo công nợ" 
+                        domain="[('credit_status', '=', 'warning')]"/>
+                <filter name="credit_blocked" string="Bị chặn công nợ" 
+                        domain="[('credit_status', '=', 'blocked')]"/>
+                <separator/>
+                <filter name="has_debt" string="Có công nợ" 
+                        domain="[('current_debt', '>', 0)]"/>
+            </xpath>
+            
+            <xpath expr="//group" position="inside">
+                <filter name="group_credit_status" string="Trạng thái công nợ" 
+                        context="{'group_by': 'credit_status'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

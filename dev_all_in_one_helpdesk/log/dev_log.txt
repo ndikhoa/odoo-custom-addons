@@ -1,0 +1,69 @@
+
+23 October 2024 : APA
+---------------------------
+v 18.0.1.0 
+
+    * Module Created
+    
+    
+======================================
+
+
+05 Decmeber 2024
+---------------------------
+v 18.0.1.1 - RVO 
+
+    * Migration   -- Dashboard
+    
+    * Email related solved issue
+    * Stage related solved issue
+    * Add title for all -- counter ,chart ,table
+    * Add next and previous button in table
+    
+--------------------------
+
+
+31 January 2025 : KBO
+---------------------------
+v 18.0.1.3
+
+    * mail issue shortout : this method portal_hr_expense_page  line 259 to 276 replace code into portal.py.
+    
+    
+6 February 2025 : KBO
+---------------------------
+v 18.0.1.4
+
+    * added chatbot_script_step.py and chatbot_script_ticket_smart_button.py file in models folder.
+    * added chatbot_script_ticket_smart_button_views.xml file in views folder.
+    * added M2o field chatbot_ticket_id in dev.helpdesk.ticket object.
+    * added screens into index file.
+    
+    
+    
+14 February 2025 : KBO
+---------------------------
+v 18.0.1.5
+  * module merge: dev_sale_helpdesk,dev_purchase_helpdesk,dev_crm_helpdesk,dev_helpdesk_product,dev_invoice_helpdesk 
+  * added screens into index file.
+  
+  
+    
+9 April 2025 : KBO
+---------------------------
+v 18.0.1.6
+  * module merge: dev_task_helpdesk
+  * added screens into index file.
+    
+    
+        
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  

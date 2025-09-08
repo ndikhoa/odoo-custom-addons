@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form view cho Credit Report Wizard -->
+    <record id="credit_report_wizard_form_view" model="ir.ui.view">
+        <field name="name">credit.report.wizard.form</field>
+        <field name="model">credit.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tạo Báo cáo Công nợ">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Tạo Báo cáo Công nợ Khách hàng</h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Loại báo cáo">
+                            <field name="report_type" widget="radio"/>
+                            <field name="export_format" widget="radio"/>
+                        </group>
+                        <group string="Khoảng thời gian">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Lọc Khách hàng">
+                            <field name="partner_ids" widget="many2many_tags" 
+                                   attrs="{'invisible': [('report_type', '=', 'overview')]}"
+                                   placeholder="Để trống để chọn tất cả khách hàng"/>
+                            <field name="credit_status"/>
+                            <field name="debt_filter"/>
+                        </group>
+                        <group string="Tùy chọn nội dung">
+                            <field name="include_history"/>
+                            <field name="include_invoices"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Kết quả (chỉ hiển thị sau khi tạo báo cáo) -->
+                    <group string="Kết quả" attrs="{'invisible': [('report_data', '=', False)]}">
+                        <field name="report_data" readonly="1"/>
+                        <field name="report_file" filename="report_filename" readonly="1"/>
+                        <field name="report_filename" invisible="1"/>
+                    </group>
+                </sheet>
+                
+                <footer>
+                    <button name="action_generate_report" 
+                            string="Tạo Báo cáo" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button name="action_preview_report" 
+                            string="Xem trước" 
+                            type="object" 
+                            class="btn-secondary"/>
+                    <button name="action_reset" 
+                            string="Làm mới" 
+                            type="object" 
+                            class="btn-light"/>
+                    <button string="Đóng" 
+                            class="btn-secondary" 
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action cho wizard -->
+    <record id="action_credit_report_wizard" model="ir.actions.act_window">
+        <field name="name">Tạo Báo cáo Công nợ</field>
+        <field name="res_model">credit.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Shortcut wizard từ list khách hàng -->
+    <record id="action_credit_report_wizard_from_partners" model="ir.actions.act_window">
+        <field name="name">Báo cáo Công nợ cho Khách hàng đã chọn</field>
+        <field name="res_model">credit.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_partner_ids': active_ids}</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">action</field>
+    </record>
+
+    <!-- Menu cho wizard -->
+    <menuitem id="menu_credit_report_wizard" 
+              name="Tạo Báo cáo Công nợ"
+              parent="menu_credit_reports"
+              action="action_credit_report_wizard"
+              sequence="30"/>
+
+    <!-- Quick action từ dashboard -->
+    <record id="action_credit_dashboard_with_wizard" model="ir.actions.act_window">
+        <field name="name">Dashboard Công nợ</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_id" ref="credit_management_dashboard_view"/>
+        <field name="domain">[('is_company', '=', True), ('customer_rank', '>', 0)]</field>
+        <field name="context">{
+            'search_default_has_debt': 1,
+            'create': False,
+        }</field>
+    </record>
+
+    <!-- Server action để tạo báo cáo nhanh -->
+    <record id="server_action_quick_debt_report" model="ir.actions.server">
+        <field name="name">Báo cáo Công nợ Nhanh</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+# Tạo wizard với dữ liệu mặc định
+wizard = env['credit.report.wizard'].create({
+    'report_type': 'summary',
+    'partner_ids': [(6, 0, records.ids)],
+    'export_format': 'pdf',
+})
+
+# Tạo báo cáo ngay
+action = wizard.action_generate_report()
+        </field>
+    </record>
+</odoo>

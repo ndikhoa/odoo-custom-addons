@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <record id="quick_create_helpdesk_ticket_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.quick_create</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" placeholder="Ticket Name" required="1"/>
+                    <field name="subject_id" required="1" options="{'no_create': True, 'no_create_edit':True}"/>
+                    <field name="partner_id" options="{'no_create': True, 'no_create_edit':True}"/>
+                    <field name="email" invisible="1"/>
+                    <field name="phone" invisible="1"/>
+                    <field name="team_id" invisible="1"/>
+                    <field name="user_id" invisible="1"/>
+                    <field name="assing_user_id" invisible="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!--form view-->
+    <record id="form_ticket_view" model="ir.ui.view">
+        <field name="name">form.tickets.view</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Tickets">
+                <header>
+                    <button name='send_by_mail' type='object' string='Send By Mail' class='btn-primary'/>
+                    
+                    <button string="Create Task" name="create_ticket_task" type="object" class="oe_highlight"
+                        groups="dev_all_in_one_helpdesk.group_dev_helpdesk_task"/>
+                    
+                    
+                     <button string="Create Sale Order" groups="dev_all_in_one_helpdesk.group_sale_helpdesk_ticket" name="create_sale_order"  type="object" class="oe_highlight" />
+                     
+                     <button string="Create Purchase Order" name="create_po_order" groups="dev_all_in_one_helpdesk.group_purchase_helpdesk_ticket"   type="object" class="oe_highlight" />
+                     
+                     <button string="Create Leads" name="create_lead" type="object" class="oe_highlight" groups="dev_all_in_one_helpdesk.group_crm_helpdesk_ticket"/>
+                     
+                      <button string="Create Invoice" name="create_inv"  type="object"  class="oe_highlight" groups="dev_all_in_one_helpdesk.group_invoice_helpdesk_ticket" />
+                     
+<!--                    __________whatsapp notification____________-->
+                     <button name="%(dev_all_in_one_helpdesk.action_whatsapp_wizard)d" string="Send whatsapp" type="action" class="oe_highlight"
+                    context="{'default_partner_id':partner_id,'default_mobile':phone}" />
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        
+                        
+                        <button type="object"  invisible="task_count == 0"
+		                name="action_view_task" class="oe_stat_button" icon="fa-tasks"
+		                groups="dev_all_in_one_helpdesk.group_dev_helpdesk_task">
+	<!--                        attrs="{'invisible':[('task_count','=',0)]}"-->
+		            <field name="task_count" widget="statinfo" string="Task"/>
+		        </button>
+                        
+                        
+                        
+                        <button name="action_view_sla" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="sla_count == 0">
+                            <field name="sla_count" widget="statinfo" string="Sla Policy"/>
+                        </button>
+                        
+<!--         ________________DOCUMENTS_______________-->
+                        <button type="object" name="view_document" class="oe_stat_button" icon="fa-paperclip ">
+						<field name="attachment_count" widget="statinfo" string="Documents"/>
+                        </button>
+<!--             ______________________helpdesk sub ticket____________________           -->
+                        <!--- attrs="{'invisible':[('allow_subticket','=',False)]}"-->
+                        <button type="object" name="action_view_sub_tickets" class="oe_stat_button" icon="fa-ticket" invisible="allow_subticket != True">
+				<field name="sub_ticket_count" widget="statinfo" string="Sub Tickets"/>
+                        </button>
+<!--                  ______________________helpdesk ticket merge ________________________      -->
+                        <button class="oe_stat_button" type="object" name="action_view_tickets" icon="fa-ticket"
+                        invisible="merge_ticket_count == 0">
+<!--                        attrs="{'invisible':[('merge_ticket_count','=',0)]}"-->
+                    		<field string="Merge Tickets" name="merge_ticket_count" widget="statinfo"/>
+                        </button>
+                        
+
+
+			  <button type="object" invisible="sale_count == 0"
+			    name="action_view_sale_order" class="oe_stat_button" icon="fa-chain" 
+			    groups="dev_all_in_one_helpdesk.group_sale_helpdesk_ticket">
+	<!--                    attrs="{'invisible':[('sale_count','=',0)]}" -->
+			    <field name="sale_count" widget="statinfo" string="Sale Order"/>
+			</button>
+			
+			<button type="object"  invisible="po_count == 0" 
+		                name="action_view_purchase_order" class="oe_stat_button" icon="fa-chain" 
+		                groups="dev_all_in_one_helpdesk.group_purchase_helpdesk_ticket">
+		                 <field name="po_count" widget="statinfo" string="Purchase Order"/>
+	               </button>
+	               
+	               <button type="object" invisible="lead_count == 0" name="action_view_lead" class="oe_stat_button" icon="fa-chain">
+<!--                        attrs="{'invisible':[('lead_count','=',0)]}"-->
+		            <field name="lead_count" widget="statinfo" string="Lead"/>
+		        </button>
+		        
+		        <button type="object" 
+		            invisible="inv_count == 0"
+		            name="action_view_invoice" class="oe_stat_button" icon="fa-chain" 
+		            groups="dev_all_in_one_helpdesk.group_invoice_helpdesk_ticket">
+	<!--                    attrs="{'invisible':[('inv_count','=',0)]}"-->
+		             <field name="inv_count" widget="statinfo" string="Invoice"/>
+                </button>
+
+                    </div>
+
+                    <field name="is_readonly" invisible="1"/>
+                    <div class="oe_title">
+                        <h2 class="o_row">
+                            <field name="ticket_sequnce" readonly="1"/>
+                        </h2>
+                    </div>
+                    <label for="name" class="oe_edit_only"/>
+                    <div class='oe_title'>
+                        <h2>
+                            <field name="name" required="1"
+                                   readonly="is_readonly != False"
+                            />
+                            <br/>
+                            <field name="sla_status_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                                   readonly="1" force_save="1"/>
+                        </h2>
+                    </div>
+                    <label for="subject_id" class="oe_edit_only"/>
+                    <div>
+                        <field name="subject_id"
+                               readonly="is_readonly != False"
+                               options="{'no_create': True, 'no_create_edit':True}" required="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sla_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="partner_id" readonly="is_readonly != False"
+                            />
+                            <field name="email" required='1' readonly="is_readonly != False"/>
+                            <label for="phone"/>
+                            <div class="o_row">
+                                <field name='phone' readonly="is_readonly != False"/>
+                                <button type="object"
+                                        name="send_whatsapp_message_data"
+                                        class="btn-xs btn-link mb4 fa fa-whatsapp"
+                                        invisible="phone == False"
+                                        help="Send WhatsApp message via WhatsApp Mobile App"
+                                        title="Send WhatsApp Message"/>
+                            </div>
+
+                        </group>
+                        <group>
+                            <field name="type_id"
+                                   options="{'no_create': True, 'no_create_edit':True}"
+                                   readonly="is_readonly != False"
+                            />
+                            <field name="category_id"
+                                   domain="[('parent_id', '=', False)]"
+                                   readonly="is_readonly != False"
+                                   options="{'no_create': True, 'no_create_edit':True}"/>
+
+                            <field name="sub_category_id"
+                                   domain="[('parent_id', '=', category_id)]"
+                                   readonly="is_readonly != False"
+                                   options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="source_id"
+                                   readonly="is_readonly != False"
+                                   options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="company_id"
+                                   readonly="is_readonly != False"
+                                   groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+<!--                            _______________________________helpdesk sub ticket__________________________-->
+                            <field name="allow_subticket" invisible="1"/>
+		            <!---  attrs="{'invisible':[('allow_subticket','=',False)]}" -->
+		            <field name="parent_id" options="{'no_create':True, 'no_open':True}" invisible="allow_subticket != True"/>
+                           
+                            <field name="team_id"
+                                   options="{'no_create': True, 'no_create_edit':True}"
+                                   readonly="is_readonly != False"
+                            />
+                            <field name="user_id" readonly="is_readonly != False"/>
+                            <field name="assing_user_id"
+                                   options="{'no_create': True, 'no_create_edit':True}"
+                                   domain="[('team_id','=',team_id)]"
+                                   readonly="is_readonly != False"
+                            />
+                            
+<!--                            ___________________________helpdesk multi user_____________________-->
+                            <field name="allow_multi_user" invisible="1"/>
+                            <field name="multi_user_ids" widget="many2many_tags"
+                            domain="[('team_id','=',team_id)]"
+                            options="{'no_create': True, 'no_create_edit':True}"
+                            invisible="allow_multi_user != True"
+                            />
+                        </group>
+                        <group>
+                            <field name='date_deadline'
+                                   readonly="is_readonly != False"
+                            />
+                            
+<!-- #                       __________helpdesk due reminder________                                   -->
+                            <field name="due_date" string='Reminder Due Date'/>
+                            
+                            <field name="priority" widget='priority' readonly="is_readonly != False"/>
+                            <field name='helpdesk_tag_ids'
+                                   widget='many2many_tags'
+                                   readonly="is_readonly != False"
+                                   options="{'color_field': 'color'}"/>
+                            <field name="sla_deadline" invisible="sla_ids == False"/>
+                            <field name="allow_product" invisible="1"/>
+
+                        </group>
+                    </group>
+
+
+                    <notebook>
+                        <page string='Description'>
+                            <field name='notes' widget="html" readonly="is_readonly != False"/>
+                        </page>
+                        <page string='Rating' name="rating"
+                              invisible="not feedback_date">
+                            <group>
+                                <group>
+                                    <field name="feedback_rate" widget="priority"/>
+                                    <field name="feedback_date"/>
+                                </group>
+                                <group>
+                                    <div colspan="2" class="text-center" name="rating_image_container">
+                                        <field name="rating_image" widget="image"/>
+                                        <div class="mt4">
+                                            <strong>
+                                                <field name="rating_text"/>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                </group>
+                            </group>
+                            <group string='Review'>
+                                <field name="review" nolabel="1"/>
+                            </group>
+                        </page>
+                        
+<!--                        ________________dev_helpdesk_product_____________-->
+
+			 <page string='Product Lines' 
+                         invisible="allow_product != True">
+<!--                          attrs="{'invisible':[('allow_product','=',False)]}"-->
+                        <field name="product_lines">
+                            <list editable="bottom">
+                                <field name="product_id"/>
+                                <field name="name" required="1"/>
+                                <field name="quantity" required="1"/>
+                                <field name="uom_category_id" column_invisible="1"/>
+                                <field name="uom_id" domain="[('category_id','=',uom_category_id)]" required="1"/>
+                            </list>
+                            <form>
+                                <group>
+                                    <group>
+                                        <field name="product_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="quantity"/>
+                                        <field name="uom_id"/>
+                                    </group>
+                                </group>
+                                <field name="name"/>
+                            </form>
+                        </field>
+                    </page>
+<!--                        _________________helpdesk solution________________-->
+                        <page string="Solution" name="solution" >
+				<field name="solution_description" widget="html"/>
+                             <separator string="Solution Attachment" />
+				    <field name="solution_document_ids" nolabel="1" >
+				        <list editable="bottom">
+				            <field name="description" />
+				            <field name="document" widget="image" class="oe_avatar" />
+				        </list>
+				    </field>
+			</page>
+                        
+<!--                        ______________helpdesk signature_____________-->
+                        <page string='Signature'>
+		         		<group>
+		         			<group>
+		         				<field name='signature_name' readonly="1"/>
+		         				<field name='signature_date' readonly="1"/>
+		         			</group>
+							<field name="signature" widget="signature" readonly="1"/>
+		         		</group>
+		         	</page>
+                        <page string='Extra Info'>
+                            <group>
+                                <group>
+                                    <field name="create_date" readonly="1"/>
+                                </group>
+                                <group>
+                                    <!--		                    	  <field name="__last_update" readonly="1"/>-->
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="assign_date" readonly="1" force_save="1"/>
+                                    <field name="stage_update_date" readonly="1" force_save="1"/>
+                                    <field name="stage_update_by" readonly="1" force_save="1"/>
+                                </group>
+                                <group>
+                                    <field name="close_date" readonly="1" force_save="1"/>
+                                    <field name="close_by" readonly="1" force_save="1"/>
+                                    <field name="cancel_date" readonly="1" force_save="1"/>
+                                    <field name="cancel_by" readonly="1" force_save="1"/>
+                                </group>
+                            </group>
+                        </page>
+<!--                        __________________________stage change history_______________________-->
+                        
+                        <page string='Stage History' name="stage_history" groups="dev_all_in_one_helpdesk.group_stage_change_history">
+		                <field name="stage_history_lines" readonly="1">
+		                    <list>
+		                        <field name="stage_id"/>
+		                        <field name="date_in_by"/>
+		                        <field name="date_out_by"/>
+		                        <field name="date_in"/>
+		                        <field name="date_out"/>
+		                        <field name="day_diff"/>
+		                        <field name="time_diff" widget="float_time"/>
+		                        <field name="total_time_diff" widget="float_time"/>
+		                    </list>
+		                </field>
+                        </page>
+                        
+                        
+                        
+                        
+                        
+                        
+                        <page string='Timesheet'>
+                            <group>
+                                <group>
+                                    <field name="planned_hours" widget="timesheet_uom"/>
+                                </group>
+                                <group>
+                                    <field name="progress" widget="progressbar" optional="show"/>
+                                </group>
+                            </group>
+                            <field name="timesheet_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="employee_id"/>
+                                    <field name="name"/>
+                                    <field name="unit_amount" string="Duration(Hours)" widget="timesheet_uom"
+                                           sum="Total" decoration-danger="unit_amount &gt; 24"/>
+<!--                                    ______________________helpdesk start & end time_______________________     -->
+                                   <field name="start_date" />
+        			    <field name="end_date" />        
+                                </list>
+                            </field>
+                            <group name="note_group" col="12" class="mt-2 mt-md-0">
+                                <group colspan="10">
+                                </group>
+                                <group class="oe_subtotal_footer oe_right" colspan="4" name="sale_total">
+                                    <field name="hours_spent" widget="timesheet_uom"/>
+                                    <field name="remaining_hours" widget="timesheet_uom"/>
+                                </group>
+                                <div class="oe_clear"/>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!--tree View-->
+    <record id="tree_tickets_view" model="ir.ui.view">
+        <field name="name">list.tickets.view</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Tickets">
+                <field name='ticket_sequnce'/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="subject_id"/>
+                <field name="team_id"/>
+                <field name="user_id"/>
+                <field name="activity_ids" widget="list_activity"/>
+                <field name='helpdesk_tag_ids' widget='many2many_tags' options="{'color_field': 'color'}"/>
+                <field name="create_date"/>
+                <field name="category_id"/>
+                <field name="email" optional="hide"/>
+                <field name="phone" optional="hide"/>
+                <field name="assing_user_id" optional="hide"/>
+                <field name="type_id" optional="hide"/>
+                <field name="sub_category_id" optional="hide"/>
+                <field name="source_id" optional="hide"/>
+                <field name="priority" optional="hide" widget="priority"/>
+                <field name="stage_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View  -->
+
+    <record id="kanban_ticket_view" model="ir.ui.view">
+        <field name="name">kanban.ticket.view</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_kanban_small_column o_opportunity_kanban"
+                    on_create="quick_create" quick_create_view="dev_all_in_one_helpdesk.quick_create_helpdesk_ticket_form">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="stage_id"/>
+<!--                _____________helpdesk start & end time______________-->
+                <field name="start_date_flag" invisible="1"/>
+                <templates>
+                 <t t-name="kanban-menu">
+                        <t t-if="widget.editable">
+                            <a role="menuitem" type="edit" class="dropdown-item">Edit</a>
+                        </t>
+                        <t t-if="widget.deletable">
+                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                        </t>
+                        <ul class="oe_kanban_colorpicker" data-field="color" />
+                    </t>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{!selection_mode ? kanban_color(record.color.raw_value) : ''} oe_kanban_global_click">
+                            <div class="oe_kanban_global_click o_kanban_card_content">
+                                      <!-- <div class="o_dropdown_kanban dropdown">
+
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-toggle="dropdown"
+                                       data-display="static" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                     <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable">
+                                            <a role="menuitem" type="edit" class="dropdown-item">Edit</a>
+                                        </t>
+                                        <t t-if="widget.deletable">
+                                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                        </t>
+                                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                    </div>
+                                </div>-->
+                                <h4>
+                                    <field name="ticket_sequnce"/>
+                                </h4>
+                                <field name="subject_id"/>
+                               <!-- <field name="helpdesk_tag_ids"/>-->
+                                <h6>
+                                    <field name="partner_id"/>
+                                </h6>
+                                <div>
+                                    <field name="date_deadline"/>
+                                </div>
+                                <h6>
+                                    <field name="helpdesk_tag_ids" widget='many2many_tags'
+                                           options="{'color_field': 'color'}"/>
+                                </h6>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="priority" widget="priority" groups="base.group_user"/>
+                                        <div class="o_kanban_inline_block">
+                                            <field name="activity_ids" widget="kanban_activity"/>
+                                        </div>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                    </div>
+                                </div>
+<!--                                _____________________helpdesk start &  end time_______________-->
+                                
+                                <!---attrs="{'invisible':[('start_date_flag','!=',False)]}" -->
+				<button name='start_time' type='object' string='Start' class='btn-primary' invisible="start_date_flag != False">
+				    <span>Start</span>
+				</button>
+				<!--- attrs="{'invisible':[('start_date_flag','=',False)]}"-->
+				<button name='stop_time' type='object' string='Stop' class='btn-primary' invisible="start_date_flag != True" >
+				    <span>Stop</span>
+				</button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!--Calender View  -->
+
+    <record id="tickets_view_calendar" model="ir.ui.view">
+        <field name="name">calender.view.ticket</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <calendar string="Ticket"
+                      date_start="create_date"
+                      date_stop="date_deadline"
+                      mode="month"
+                      color="user_id"
+                      quick_create="True">
+                <field name="ticket_sequnce"/>
+                <field name="partner_id" avatar_field="image_128"/>
+                <field name="stage_id"/>
+            </calendar>
+        </field>
+    </record>
+
+ 
+     <!--Activity View-->
+    <record id="ticket_view_activity" model="ir.ui.view">
+        <field name="name">ticket.activity</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <activity string="Ticket">
+                <field name="assing_user_id"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <img t-att-src="activity_image('res.users', 'image_128', record.assing_user_id.raw_value)"
+                             t-att-title="record.assing_user_id.value" t-att-alt="record.assing_user_id.value"/>
+                        <div>
+                            <field name="name" display="full"/>
+                            <field name="subject_id"/>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Search, filter,Group By View -->
+    <record id="search_ticket_view" model="ir.ui.view">
+        <field name="name">Search</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Tags">
+                <field name="name" filter_domain="[('name','ilike',self)]" string="Name"/>
+                <field name="ticket_sequnce" filter_domain="[('ticket_sequnce','ilike',self)]" string="Number"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="category_id" string="Category"/>
+                <field name="type_id" string="Type"/>
+                <field name="helpdesk_tag_ids" string='Tags'/>
+                <!--Filter-->
+                <filter string="My Tickets" name="my_tickets" domain="[('assing_user_id', '=', uid)]"/>
+                <filter string="Creation Date" name="creation_date" date="create_date"/>
+                <separator/>
+               <!-- <filter name="Low" string="" domain="[('priority','=','0')]"/>
+                <filter name="Medium" string="" domain="[('priority','=','1')]"/>
+                <filter name="High" string="" domain="[('priority','=','2')]"/>
+                <filter name="Very High" string="" domain="[('priority','=','3')]"/>-->
+                 <filter string="Low Priority" name="Low"  domain="[('priority','=','0')]"/>
+                 
+                 <filter name="sale_order_ticket" string="Sale Order" domain="[('sale_ticket_flag','=',True)]"/>
+                 <filter name="purchase_order_ticket" string="Purchase Order" domain="[('purchase_ticket_flag','=',True)]"/>
+                 <filter name="lead" string="Lead" domain="[('lead_ticket_flag','=',True)]"/>
+                 <filter name="invoice_ticket" string="Invoice" domain="[('invoice_ticket_flag','=',True)]"/>
+                 
+                <filter string="Medium Priority" name="Medium" domain="[('priority','=','1')]"/>
+                <filter string="High Priority" name="High"  domain="[('priority','=','2')]"/>
+                <filter string="Very High Priority" name="Very High" domain="[('priority','=','3')]"/>
+                <separator/>
+
+                <!--Group By-->
+                <group expand="0" string="Group By" colspan="16">
+                    <filter name="type_id" string="Ticket Type" context="{'group_by':'type_id'}"/>
+                    <filter name="team_id" string="Team" context="{'group_by':'team_id'}"/>
+                    <filter name="user_id" string="Team Head" context="{'group_by':'user_id'}"/>
+                    <filter name="subject_id" string="Subject" context="{'group_by':'subject_id'}"/>
+                    <filter name="category_id" string="Category" context="{'group_by':'category_id'}"/>
+                    <filter name="partner_id" string="Customer" context="{'group_by':'partner_id'}"/>
+                    <filter name="source_id" string="Source" context="{'group_by':'source_id'}"/>
+                    <filter name="assing_user_id" string="Assined To" context="{'group_by':'assing_user_id'}"/>
+                    <filter name="stage_id" string="Stage" context="{'group_by':'stage_id'}"/>
+<!--                    _____________________helpdesk sub ticket_______________-->
+                    <filter name="parent_id" string="Parent" context="{'group_by':'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_pivot" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.view.pivot</field>
+        <field name="model">dev.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Pipeline Analysis">
+                <field name="create_date" interval="month" type="row"/>
+              <field name="name" type="row"/>
+                <field name="stage_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+  <record id="helpdesk_ticket_view_graph" model="ir.ui.view">
+            <field name="name">helpdesk.ticket.view.graph</field>
+            <field name="model">dev.helpdesk.ticket</field>
+            <field name="arch" type="xml">
+                <graph string="Tickets" sample="1">
+                    <field name="stage_id" type="col"/>
+                    <field name="assing_user_id" type="row"/>
+                </graph>
+            </field>
+        </record>
+
+    <!--Action View-->
+    <record id="action_tickets_view" model="ir.actions.act_window">
+        <field name="name">Tickets</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.ticket</field>
+        <field name="context">{'search_default_my_tickets':1}</field>
+        <field name="view_mode">kanban,list,calendar,activity,form</field>
+    </record>
+
+    <!--Menus-->
+    <menuitem name="Helpdesk" id="menu_helpdesk_root" groups="dev_all_in_one_helpdesk.group_helpdesk_user"/>
+    <menuitem name="Tickets" id="menu_tickets"
+              parent='menu_helpdesk_root'
+              action="action_tickets_view"
+              sequence='2' groups="dev_all_in_one_helpdesk.group_helpdesk_user"/>
+
+    <menuitem name="Tickets" id="sub_menu_tickets"
+              parent='menu_tickets'
+              action="action_tickets_view"
+              sequence='5' groups="dev_all_in_one_helpdesk.group_helpdesk_user"/>
+</odoo>

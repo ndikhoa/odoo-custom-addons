@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+
+    <!--tree View-->
+    <record id="tree_subject_view" model="ir.ui.view">
+        <field name="name">list.subject.view</field>
+        <field name="model">dev.helpdesk.subject</field>
+        <field name="arch" type="xml">
+            <list string="Subject" editable='bottom'>
+                <field name="name" required='1'/> 
+            </list>
+        </field>
+    </record>
+
+    <!--Action View-->
+    <record id="action_subject_view" model="ir.actions.act_window">
+        <field name="name">Subject</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.helpdesk.subject</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!--Menus-->
+    <menuitem name="Subject" id="menu_subject" parent='menu_helpdesk_configuration' action="action_subject_view" sequence='4'/>   
+</odoo>

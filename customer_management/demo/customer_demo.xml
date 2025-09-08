@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo customers với credit limit -->
+        <record id="demo_customer_1" model="res.partner">
+            <field name="name">Công ty TNHH ABC</field>
+            <field name="is_company">True</field>
+            <field name="customer_rank">1</field>
+            <field name="email">abc@company.com</field>
+            <field name="phone">0901234567</field>
+            <field name="street">123 Nguyễn Huệ</field>
+            <field name="city">Hồ Chí Minh</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="credit_limit">10000000</field>  <!-- 10 triệu -->
+        </record>
+
+        <record id="demo_customer_2" model="res.partner">
+            <field name="name">Công ty XYZ</field>
+            <field name="is_company">True</field>
+            <field name="customer_rank">1</field>
+            <field name="email">xyz@company.com</field>
+            <field name="phone">0912345678</field>
+            <field name="street">456 Lê Lợi</field>
+            <field name="city">Hà Nội</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="credit_limit">5000000</field>  <!-- 5 triệu -->
+        </record>
+
+        <record id="demo_customer_3" model="res.partner">
+            <field name="name">Cửa hàng DEF</field>
+            <field name="is_company">True</field>
+            <field name="customer_rank">1</field>
+            <field name="email">def@shop.com</field>
+            <field name="phone">0923456789</field>
+            <field name="street">789 Trần Hưng Đạo</field>
+            <field name="city">Đà Nẵng</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="credit_limit">2000000</field>  <!-- 2 triệu -->
+        </record>
+
+        <!-- Demo credit history -->
+        <record id="demo_credit_history_1" model="credit.history">
+            <field name="partner_id" ref="demo_customer_1"/>
+            <field name="description">Thiết lập hạn mức ban đầu</field>
+            <field name="amount">0</field>
+            <field name="date" eval="(DateTime.now() - timedelta(days=30))"/>
+        </record>
+
+        <record id="demo_credit_history_2" model="credit.history">
+            <field name="partner_id" ref="demo_customer_2"/>
+            <field name="description">Thiết lập hạn mức ban đầu</field>
+            <field name="amount">0</field>
+            <field name="date" eval="(DateTime.now() - timedelta(days=20))"/>
+        </record>
+    </data>
+</odoo>

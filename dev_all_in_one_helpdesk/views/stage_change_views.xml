@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!--form view-->
+    <record id="view_dev_stage_change_history_form" model="ir.ui.view">
+        <field name="name">view.dev.stage.change.history.form</field>
+        <field name="model">dev.stage.change.lines</field>
+        <field name="arch" type="xml">
+            <form string="Stage Change History">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="stage_id"/>
+                            <field name="date_in_by"/>
+                            <field name="date_out_by"/>
+                            <field name="date_in"/>
+                            <field name="date_out"/>
+                        </group>
+                        <group>
+                            <field name="ticket_id"/>
+                            <field name="day_diff" />
+                            <field name="time_diff" widget="float_time"/>
+                            <field name="total_time_diff" widget="float_time"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--tree View-->
+    <record id="view_dev_stage_change_history_tree" model="ir.ui.view">
+        <field name="name">view.dev.stage.change.lines.list</field>
+        <field name="model">dev.stage.change.lines</field>
+        <field name="arch" type="xml">
+            <list string="Stage Change History">
+                <field name="ticket_id"/>
+                <field name="stage_id"/>
+                <field name="date_in_by"/>
+                <field name="date_out_by"/>
+                <field name="date_in"/>
+                <field name="date_out"/>
+                <field name="day_diff"/>
+                <field name="time_diff" widget="float_time"/>
+                <field name="total_time_diff" widget="float_time"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dev_stage_change_lines_search" model="ir.ui.view">
+        <field name="name">Stage Change History</field>
+        <field name="model">dev.stage.change.lines</field>
+        <field name="arch" type="xml">
+            <search string="Tags">
+                <field name="ticket_id" string="Ticket"/>
+                <field name="stage_id" string="Stage"/>
+                <separator/>
+                <!--Group By-->
+                <group expand="0" string="Group By" colspan="16">
+                    <filter name="group_ticket_id" string="Ticket" context="{'group_by':'ticket_id'}"/>
+                    <filter name="group_stage_id" string="Stage" context="{'group_by':'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dev_helpdesk_ticket_pivot" model="ir.ui.view">
+        <field name="name">view.dev.helpdesk.ticket.pivot</field>
+        <field name="model">dev.stage.change.lines</field>
+        <field name="arch" type="xml">
+            <pivot string="Stage Change History" sample="1">
+                <field name="day_diff" type="measure"/>
+                <field name="time_diff" type="measure"/>
+                <field name="total_time_diff" type="measure"/>
+                <field name="ticket_id" type="row"/>
+                <field name="stage_id"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!--Action View-->
+    <record id="action_dev_stage_change_history" model="ir.actions.act_window">
+        <field name="name">Stage Change History</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dev.stage.change.lines</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_group_ticket_id':1}</field>
+    </record>
+
+    <!--Menus-->
+    <menuitem name="Stage Change History" id="menu_stage_change_history"
+              parent='dev_all_in_one_helpdesk.menu_helpdesk_reporting' groups="dev_all_in_one_helpdesk.group_stage_change_history" action="action_dev_stage_change_history" sequence='10'/>
+</odoo>

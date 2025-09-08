@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_credit_history_user,credit.history.user,model_credit_history,base.group_user,1,0,0,0
+access_credit_history_manager,credit.history.manager,model_credit_history,sales_team.group_sale_manager,1,1,1,1
+access_credit_report_wizard_user,credit.report.wizard.user,model_credit_report_wizard,base.group_user,1,1,1,1
